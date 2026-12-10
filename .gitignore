@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+# Generated single-file preview (rebuild with: python3 scripts/bundle.py)
+nexahub-preview.html
