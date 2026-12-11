@@ -17,8 +17,6 @@ automatically. **No code changes needed.**
 | Day One | `img/projects/day-one.jpg` | Web Development |
 | Stash | `img/projects/stash.jpg` | Full-stack |
 | Vantage Ventures | `img/projects/vantage-ventures.jpg` | Web Development |
-| TypeBlaze | `img/projects/typeblaze.jpg` | Web Development |
-| MemoryCrunch | `img/projects/memorycrunch.jpg` | Web Development |
 | Real Estate Community | `img/projects/real-estate-community.jpg` | Social Media Design |
 | Helios Dynamics | `img/projects/helios-dynamics.jpg` | Branding |
 | Bened Studio | `img/projects/bened-studio.jpg` | Branding |

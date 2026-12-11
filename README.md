@@ -50,6 +50,8 @@ css/                  Styles, loaded in numeric order (later files refine earlie
   08-packages-articles.css  packages, testimonials, 404, article visuals, motion switch
   09-desktop-density.css    larger desktop type, tighter section spacing, bigger featured cards
   10-pricing.css            pricing page (packs, estimate card)
+  11-work.css               Work page cards, filters and the "Keep exploring" rail
+  12-article-layouts.css    extra blog article blocks and layouts
 js/
   data/               ALL CONTENT (edit these)
     content.js          site details, socials, services, process, toolkit, about
@@ -72,13 +74,68 @@ docs/                 screenshots used in this README
 Scripts are **classic scripts** that share one global scope, so the order in `index.html` matters
 (data, then art, then core, pages, layout, effects, main).
 
+## Where do I edit...? (quick map)
+
+Everything you see is built from the files below. Open the file, search (Ctrl/Cmd+F) for the words you see on the site, change them, save.
+
+**Text and content**
+
+| On the site | File |
+|---|---|
+| Hero headline, tagline, availability note, email, socials | `js/data/content.js` (`site`, `socials`) |
+| Services and their detail panels | `js/data/content.js` (`services`, `capabilities`) |
+| "How we work" steps | `js/data/content.js` (`process`) |
+| Toolkit / tools we use | `js/data/content.js` (`stack`) |
+| About text | `js/data/content.js` (`about`) |
+| Project cards, case-study pages, links, in-progress badges | `js/data/projects.js` |
+| Thumbnail drawings for projects | `js/art-motifs.js` (custom) and `js/art.js` (generic) |
+| Pricing page: packs, prices, extras, discounts | `js/data/pricing.js` |
+| Service packages (Services page) | `js/data/packages.js` |
+| FAQ | `js/data/faq.js` |
+| Testimonials | `js/data/testimonials.js` |
+| Blog articles | `js/data/posts/<slug>.js` (+ a `<script>` line in `index.html`) |
+| Analytics, contact form settings | `js/data/settings.js` |
+
+**Layout and structure**
+
+| On the site | File |
+|---|---|
+| Top menu links, page title, SEO tags, which files load | `index.html` |
+| Menu behaviour (mobile sheet, active link) | `js/layout/nav.js` |
+| Footer links and text | `js/layout/footer.js` |
+| Home page sections (order, markup) | `js/pages/home.js` |
+| Work page (filters, cards) and case-study page | `js/pages/work.js` |
+| Pricing page and the estimate calculator | `js/pages/pricing.js` |
+| Blog list and article layouts | `js/pages/blog.js` |
+| Contact form | `js/pages/contact.js` |
+| 404 page | `js/pages/notfound.js` |
+
+**Look and feel**
+
+| To change | File |
+|---|---|
+| Colours, fonts, spacing tokens | top of `css/01-base.css` |
+| Hero, home sections, footer | `css/02-sections.css` |
+| Menu and header | `css/04-header-and-layout.css` |
+| Project/work pages | `css/06-work-contact.css`, `css/11-work.css` |
+| Blog and article visuals | `css/07-large-screens-blog.css`, `css/08-packages-articles.css`, `css/12-article-layouts.css` |
+| Pricing page | `css/10-pricing.css` |
+| Desktop sizing and spacing (root font size lives here) | `css/09-desktop-density.css` |
+
+Tip: CSS files load in numeric order and later files win, so if a style change does not show, search the later files for the same class name.
+
+## Moving updates from a zip to your PC and GitHub
+
+Full steps are in [`docs/UPDATING.md`](docs/UPDATING.md). Short version: replace everything in your local repo folder (except `.git`) with the zip's contents, then `git add -A`, `git commit`, `git push`. Vercel redeploys on its own.
+
 ## Common edits
 
 | I want to... | Edit |
 |---|---|
 | Change the name, tagline, email, socials | `js/data/content.js` |
 | Add or edit a project | `js/data/projects.js` |
-| Add a project cover | save `img/projects/<slug>.jpg` (1600x2000), no code change |
+| Add a project cover (branding projects only) | save `img/projects/<slug>.jpg` (1600x2000) **and** set `useCover: true` on the project |
+| Add a live link to a project | `links: [{ label: "Visit live site", href: "https://..." }]` in `js/data/projects.js` (an empty `href` shows a greyed "coming soon" button) |
 | Show a project on the home page | set `featured: true` |
 | Mark a project as live (remove the badge) | set `status: "real"` and remove `inProgress` |
 | Add a blog post | new file in `js/data/posts/`, then one `<script>` line in `index.html` |
@@ -90,7 +147,7 @@ Scripts are **classic scripts** that share one global scope, so the order in `in
 
 ### Project cover images
 
-Name the file after the project's slug and drop it in `img/projects/`. The full list of file names is in
+Websites and social-media projects show their illustration only. Cover images are used just for projects with `useCover: true` (the branding projects). Name the file after the project's slug and drop it in `img/projects/`. The full list of file names is in
 [`img/projects/README.md`](img/projects/README.md). Recommended size: **1600 x 2000 px (4:5)**, JPG, under 300 KB,
 with the key content in the centre band. Blog photos use `img` (Unsplash URL) plus `credit` in each post file.
 
@@ -107,7 +164,23 @@ A post body is a list of blocks: `p`, `h`, `q`, `ul` for text, and the visual bl
 { "timeline": [{ "t": "Week 1", "d": "What happens" }] }
 ```
 
-Also supported: `swatches`, `table`, `proportion`, `contrast`, `example`. Copy any existing post in
+Also supported: `swatches`, `table`, `proportion`, `contrast`, `example`, and the newer layout blocks:
+
+```js
+{ "ranked":  [{ "t": "Title", "d": "Text" }] }                 // big numbered list
+{ "qa":      [{ "q": "Question", "a": "Answer" }] }
+{ "myths":   [{ "myth": "...", "truth": "..." }] }
+{ "terms":   [{ "t": "Word", "d": "Meaning" }] }               // glossary
+{ "rewrite": [{ "before": "", "after": "", "why": "" }] }
+{ "fact":    { "n": "3s", "l": "Label", "d": "Detail" } }      // one huge number
+{ "cards":   [{ "t": "Title", "d": "Text", "tag": "optional" }] }
+{ "week":    [{ "day": "Mon", "t": "Tip", "d": "Text" }] }     // 7 items
+{ "slides":  [{ "t": "Title", "d": "Text" }] }                 // sideways carousel
+{ "metrics": [{ "t": "Name", "d": "Meaning", "do": "Action" }] }
+{ "pull": "A large pull quote" }
+```
+
+Page layouts: add `"layout": "guide"` to a post for a sticky table of contents (built from its `h` blocks), `"layout": "story"` for a centred story with a drop cap and numbered chapters, `"layout": "editorial"` for two text columns on desktop, or `"layout": "poster"` for a huge headline, tall cover and larger text. Styles are in `css/12-article-layouts.css`. Copy any existing post in
 `js/data/posts/` to see the exact shape.
 
 ## Contact form

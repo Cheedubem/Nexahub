@@ -54,7 +54,8 @@ html { font-size: clamp(16px, calc(100vw / 82), 30px); }
 .step.done .step-node { color: #0b0c0d; background: var(--acc); border-color: var(--acc); box-shadow: 0 0 1.25rem rgb(198 255 61 / .35); }
 .step-card { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: clamp(1.25rem, 2vw, 1.75rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--bg-2); transition: border-color .4s, transform .4s var(--ease); }
 .step.done .step-card { border-color: rgb(198 255 61 / .28); }
-.step-card:hover { transform: translateY(-0.25rem); border-color: rgb(198 255 61 / .5); }
+@media (hover: hover) {.step-card:hover{ transform: translateY(-0.25rem); border-color: rgb(198 255 61 / .5); }}
+@media (hover: none) {.step-card:active{ transform: translateY(-0.25rem); border-color: rgb(198 255 61 / .5); }}
 .step-time { font-size: 0.6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
 .step-card h3 { margin: 0; font-weight: 600; letter-spacing: -.04em; line-height: 1; font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
 .step-card p { margin: 0; color: var(--mut); line-height: 1.55; }
@@ -69,3 +70,12 @@ html { font-size: clamp(16px, calc(100vw / 82), 30px); }
   .step { padding-top: 0; }
   .step-node { left: -3.75rem; }
 }
+
+/* Touch: one tap = one click (no hover-first), instant press feedback */
+a, button, [role="button"], summary, label, input, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { .btn:active, button:active, .card:active, .pcard:active { transform: scale(.97); transition-duration: .08s; } }
+.cv.t6 { --g: radial-gradient(110% 90% at 20% 15%, #1f4a35 0%, transparent 62%), linear-gradient(175deg, #0d1a14, #0b0c0d); }
+
+/* Feature card counter (e.g. 05 / 06) never wraps, even when the project name is long */
+.card-meta { align-items: flex-start; }
+.card-meta .mono { white-space: nowrap; flex: none; padding-top: .55em; }

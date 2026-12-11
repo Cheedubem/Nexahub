@@ -1,6 +1,7 @@
 /* ---------------------------------------------------------------------------
  * data/posts/writing-captions-that-sound-like-your-brand.js
- * Blog post. Category: social-media. Published: 2026-10-28. Block types: p, h, q, ul, steps, vs, swatches, stats, tip, table, checklist, timeline, proportion, contrast, example.
+ * Blog post. Category: social-media. Published: 2026-10-28. Layout: story.
+ * Block types: p, h, pull, rewrite, example, ul, terms, vs, tip.
  * ------------------------------------------------------------------------- */
 "use strict";
 
@@ -11,113 +12,43 @@ window.CONTENT.posts.push({
   "cat": "social-media",
   "tag": "Social media",
   "date": "2026-10-28",
+  "layout": "story",
   "title": "Writing captions that sound like your brand",
-  "excerpt": "A great visual stops the scroll, and the caption keeps people there. A few simple habits make captions clearer, warmer and unmistakably yours.",
+  "excerpt": "A great visual stops the scroll, and the caption decides whether anyone stays. Follow one imagined bakery through four rewrites to see how a voice is found.",
   "body": [
-    {
-      "p": "People often spend hours on the visual and a few seconds on the caption. Yet the caption is where you explain, connect and ask for a response. A strong one makes a good post better, and a weak one can waste a great image."
-    },
-    {
-      "h": "Lead with the point"
-    },
-    {
-      "p": "Most platforms cut captions after a line or two, so the opening has to earn the click to read more. Start with the most interesting part: the result, the question, the surprising fact. Save context for afterwards."
-    },
-    {
-      "vs": {
-        "no": {
-          "t": "Weak opening",
-          "items": [
-            "“We are so excited to share…”",
-            "“Hope everyone is having a great week!”",
-            "“Here is a post about our work.”"
-          ]
-        },
-        "yes": {
-          "t": "Strong opening",
-          "items": [
-            "“Our new site loads twice as fast.”",
-            "“Three small changes that fixed our branding.”",
-            "“Most logos fail at this one step.”"
-          ]
-        }
-      }
-    },
-    {
-      "h": "Write for one person"
-    },
-    {
-      "p": "Picture a single ideal customer and write to them as if replying to a message. Specific, conversational copy feels personal, while copy written for everyone tends to feel like it is meant for no one."
-    },
-    {
-      "example": {
-        "title": "The same post, two captions",
-        "items": [
-          {
-            "label": "Before",
-            "good": false,
-            "text": "We are so excited to share our latest project with you all. Check it out and let us know what you think!"
-          },
-          {
-            "label": "After",
-            "good": true,
-            "text": "A new site that loads in under two seconds. Here is the one change that made the difference. Tap to see it."
-          }
-        ]
-      }
-    },
-    {
-      "ul": [
-        "Use short sentences and plain words",
-        "Add line breaks so the caption is easy to scan",
-        "Prefer 'you' over 'we' to keep the focus on the reader",
-        "Cut filler like 'we are excited to announce'"
-      ]
-    },
-    {
-      "q": "If the caption could belong to any brand, it does not belong to yours."
-    },
-    {
-      "h": "Keep your voice steady"
-    },
-    {
-      "p": "Return to your voice guide. If your brand is warm and direct, your captions should be too. The same rhythm, vocabulary and level of humour across posts is what makes a feed feel like it comes from a real personality."
-    },
-    {
-      "h": "End with a clear next step"
-    },
-    {
-      "p": "Tell people what to do. Ask a specific question, invite them to save the post, point to the link or tell them to send a message. One clear call to action works better than three vague ones."
-    },
-    {
-      "tip": "Read the caption aloud before posting. If you stumble, or it does not sound like something you would say, edit it until it does."
-    },
-    {
-      "p": "Try ending with a question that is easy to answer in a few words. 'Which of these would you pick?' invites more replies than 'Let us know your thoughts', because it asks for a small, specific action. Those replies tell the platform your post is worth showing to more people."
-    },
-    {
-      "h": "Use hashtags and emoji sparingly"
-    },
-    {
-      "p": "A few relevant hashtags help discovery. A flood of them looks desperate. Emoji can add warmth, but pick a small, consistent set so they feel like part of your style rather than decoration."
-    },
-    {
-      "h": "Build a swipe file"
-    },
-    {
-      "p": "Keep a note of captions, hooks and phrases that worked, from your own posts and from brands you admire. When you are stuck, it is far easier to adapt a proven structure than to start from nothing."
-    },
-    {
-      "ul": [
-        "Open with the strongest line",
-        "Write to one person",
-        "Match your brand voice",
-        "End with one clear action",
-        "Keep a swipe file of what works"
-      ]
-    },
-    {
-      "p": "Good captions are a skill that improves quickly with practice. Write a little every day, read it back out loud and cut anything that does not sound like you."
-    }
+    {"p": "People often spend hours on the visual and a few seconds on the caption. Yet the caption is where you explain, connect and ask for a response. It is also where a brand either sounds like a person or sounds like every other account in the feed."},
+    {"p": "To show how that changes, this article follows an imagined business, a small neighbourhood bakery we will call Crumb and Kettle. It is an illustration, not a real client, and the captions are examples written for the purpose. The problems it runs into are ones we see all the time."},
+    {"h": "Chapter one: the captions that could belong to anyone"},
+    {"p": "Crumb and Kettle sells bread, small cakes and coffee, and posts every day. The photographs are lovely. The captions, though, read as if they were assembled from a template: an exclamation mark, a food emoji, a generic line about quality, and a block of hashtags. Nothing in them could only be said by this bakery."},
+    {"p": "The owner suspects something is off because comments are polite but thin. People write 'nice' and move on. Nobody asks what is in the loaf, when it comes out of the oven or whether it can be ordered for Saturday. The captions are not giving anyone a reason to respond."},
+    {"pull": "If you could swap your bakery's name for a rival's and the caption still worked, the caption has no voice yet."},
+    {"rewrite": [{"before": "Fresh bread baked daily with love! Come and get yours today!", "after": "The first loaves come out at 6:40. By 9 the seeded ones are usually gone.", "why": "A concrete time and a small fact replace a vague promise, and the reader now knows when to arrive."}, {"before": "Our cakes are the best in town, made with quality ingredients.", "after": "Three layers, one lemon curd, no shortcuts. Today's cake is sliced from the same tin we use for orders.", "why": "Specifics make a claim believable. 'Best in town' asks for trust. Details earn it."}]},
+    {"p": "There is a deeper cost to generic captions. When every post sounds the same, followers stop reading them, and the platform notices that nobody lingers. A caption that gets read, even by a handful of people, sends a better signal than one that is scrolled past by thousands."},
+    {"h": "Chapter two: find the voice before you write the line"},
+    {"p": "Rewriting lines one at a time helps, but it will not stay consistent unless the team agrees how the brand sounds. The owner sits down with her two staff and answers three questions. Who are we talking to? How would we speak to them across the counter? What would we never say?"},
+    {"p": "Out of that conversation comes a short description: warm, direct, a little dry, and always specific. They also agree on a few rules. Sentences stay short. Prices and times are always stated. Jokes are allowed, but never at a customer's expense. Emoji are used sparingly and never in place of a word."},
+    {"p": "Notice what is missing. There is no long brand manifesto. Three adjectives and four rules fit on a sticky note next to the till, which is exactly where it will be used."},
+    {"terms": [{"t": "Voice", "d": "The steady personality of the brand: how it sounds across every post, reply and message."}, {"t": "Tone", "d": "How the voice adjusts to the moment. A launch can be playful, while an apology should be calm and plain."}, {"t": "Hook", "d": "The opening line, usually the only part visible before the caption is cut off."}, {"t": "Call to action", "d": "The single thing you want the reader to do next, stated in a sentence."}]},
+    {"p": "A useful exercise is to collect ten sentences the team has actually said to customers: a greeting, a recommendation, a refusal, an apology, a thank you. Read them together and underline the words that repeat. Those repeated words and rhythms are the voice, already in use. The task is not to invent a personality but to notice the one that exists and write it down."},
+    {"h": "Chapter three: open strong, then earn the rest"},
+    {"p": "Most platforms cut a caption after a line or two, so the opening must justify the tap on 'more'. Crumb and Kettle used to open with a greeting. Now each caption opens with the most interesting fact: a result, a question, a number, or a small surprise."},
+    {"p": "The body then does one job. It explains, tells a short story, or answers a question, but it does not try to do all three. The final line carries one request: reserve a loaf, share the post with someone who loves rye, tell us your favourite filling. One request converts better than a list of five."},
+    {"example": {"title": "Opening lines for the same post, a rye loaf", "items": [{"label": "Weak", "text": "Hello everyone! We are so excited to share our rye bread with you today.", "good": false}, {"label": "Weak", "text": "Rye bread is a great source of fibre and tastes amazing.", "good": false}, {"label": "Stronger", "text": "This rye starter is six years old and has outlived two ovens.", "good": true}, {"label": "Stronger", "text": "Dense, dark and slightly sour. Rye is not for everyone, which is why we bake only twelve.", "good": true}]}},
+    {"pull": "The first line should make a stranger curious. The last line should tell them what to do."},
+    {"p": "Length is a separate question. Short captions suit a strong image that speaks for itself. Longer captions suit a story or a lesson, provided the opening is good and the paragraphs are short. What matters is that every sentence either informs, entertains or moves the reader, and that none of them is filler."},
+    {"h": "Chapter four: say it like a person, in a way the reader recognises"},
+    {"p": "Tone is where small brands often go wrong in either direction. Some write like a legal notice, with phrases such as 'we wish to inform our esteemed customers'. Others imitate whatever is fashionable online and end up sounding like a stranger. Customers can usually tell the difference between a voice and a costume."},
+    {"p": "For Crumb and Kettle, the answer was to write as they speak to regulars. When a customer asks for something, they reply with the same words they would use at the counter. If the audience mixes English with local expressions in daily life, a little of that belongs in the captions too, as long as it comes naturally and is understood by everyone who follows the account."},
+    {"vs": {"no": {"t": "Sounds like a notice", "items": ["We wish to announce the availability of our new product", "Kindly be informed that orders close at 4pm", "Do not hesitate to contact us for further information"]}, "yes": {"t": "Sounds like a person", "items": ["The sourdough is back, and we baked extra", "Orders close at 4pm, so message before then", "Not sure what to pick? Ask us and we will tell you straight"]}}},
+    {"rewrite": [{"before": "Kindly be informed that we will be closed on Monday.", "after": "We are closed on Monday. The ovens are getting a rest, and so are we. Back on Tuesday at 7.", "why": "The same information, delivered with the personality of the people behind the counter."}, {"before": "Sorry for the inconvenience caused by the delay in orders.", "after": "Your orders were late today and that is on us. A power cut set the morning back by two hours. Everything is out for delivery now.", "why": "A calm apology that names the cause and states what happens next builds more trust than a stock phrase."}]},
+    {"p": "Hashtags and mentions deserve the same discipline. Crumb and Kettle now uses a handful of tags that describe the post and the place, instead of a long block that says nothing. Tags are there to help the right people find the post. They are not decoration, and they should never replace a sentence that explains what the reader is looking at."},
+    {"p": "Accessibility belongs in the voice too. Describing the image in a sentence helps people who use screen readers, and it often produces a better caption anyway. Capitalise the words inside multi-word hashtags so they can be read aloud correctly, and avoid stacking symbols or emoji in the middle of a sentence."},
+    {"h": "Chapter five: a repeatable routine"},
+    {"p": "A voice only holds if it survives busy weeks. Crumb and Kettle now keep a short swipe file of captions they are proud of, and a list of phrases they never use. Before posting, whoever wrote the caption reads it aloud. If it would sound strange said across the counter, it gets rewritten."},
+    {"p": "They also review comments once a month. The questions customers ask show which details the captions leave out, and the words customers use show how the audience describes the product. Those words often make better captions than anything invented in a meeting."},
+    {"p": "When more than one person writes for the account, the sticky note matters even more. Without it, the account sounds formal on Mondays and casual on Thursdays, depending on who is typing. A shared note and a monthly ten-minute read-through keep the voice steady without anyone becoming the caption police."},
+    {"ul": ["Write the caption before the final design so the words can shape the layout.", "Read every caption aloud once. Awkward phrases are easy to hear and hard to see.", "State prices, times and next steps plainly, never hidden at the end.", "Use one call to action per post.", "Keep a running list of words and phrases that sound like you, and another of ones that do not."]},
+    {"tip": "Save the replies you write to customers. They are usually the clearest sample of your real voice, written without a marketing filter."},
+    {"p": "Your next step takes ten minutes. Open your last five captions and cover the brand name. If any could belong to a competitor, rewrite the opening line with one concrete detail: a time, a number, a place, a small fact. Do it for five posts and you will have the beginnings of a voice, and a clear sense of what to say in the next one."}
   ]
 });

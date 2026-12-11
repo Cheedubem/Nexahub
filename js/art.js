@@ -317,7 +317,7 @@
 
   /* ---- Process scenes (440 x 300) ---- */
   /* Project thumbnails: seeded, layered compositions per category */
-  var TONES = [["#c6ff3d", "#7fb016"], ["#9b8cff", "#5b4bd6"], ["#3dd8e6", "#0f8f9c"], ["#ff8f5c", "#c4521f"], ["#ffc34d", "#c78a10"], ["#ff6fa8", "#c23a78"]];
+  var TONES = [["#c6ff3d", "#7fb016"], ["#9b8cff", "#5b4bd6"], ["#3dd8e6", "#0f8f9c"], ["#ff8f5c", "#c4521f"], ["#ffc34d", "#c78a10"], ["#ff6fa8", "#c23a78"], ["#9be0b4", "#3f9a68"]];
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var t = seed; return function () { t += 0x6D2B79F5; var r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
   var SURF = "#14161b", EDGE = "rgba(255,255,255,.2)", SOFT = "rgba(255,255,255,.12)", INK = "rgba(255,255,255,.55)";

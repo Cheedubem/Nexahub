@@ -31,12 +31,13 @@ function pad(n) { return (n < 10 ? "0" : "") + n; }
    Drop a file named after the project's slug into img/projects/ (1600x2000 JPG, e.g. img/projects/wakaa.jpg)
    and it is used automatically. If that file is missing, the optional `cover` URL from data/projects.js is
    tried next, and if that fails too the generated artwork underneath simply stays visible. */
+function showCover(p) { return p.useCover === true; }
 function coverLocal(p) { return "img/projects/" + p.slug + ".jpg"; }
 function coverFallback(p) { return p.cover || ""; }
 
 /* Cover tile: gradient + category artwork always underneath; the real image fades in on top when it loads. */
 function cover(p, cls, tag) {
-  var img = '<img class="fade" onload="this.classList.add(\'ok\')" referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + esc(coverLocal(p)) + '"' +
+  var img = !showCover(p) ? "" : '<img class="fade" onload="this.classList.add(\'ok\')" referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + esc(coverLocal(p)) + '"' +
     (coverFallback(p) ? ' data-fb="' + esc(coverFallback(p)) + '"' : "") + ' alt="' + esc(p.name) + ' cover">';
   return '<div class="cv ' + ART.toneClass(p) + " " + (cls || "") + '"><span class="cv-th">' + ART.thumb(p) + '</span><span class="cv-name">' + esc(p.name) + "</span>" + img +
     (tag ? '<span class="cv-tag">' + esc(C.categories[p.category]) + "</span>" : "") + (p.inProgress ? '<span class="cv-wip mono">In progress</span>' : "") + "</div>";

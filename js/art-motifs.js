@@ -5,7 +5,7 @@
  * keep the generic scene for their category (see thumb() in art.js).
  *
  * Each motif is { tone, draw }:
- *   tone  index into TONES in art.js (0 lime, 1 violet, 2 cyan, 3 orange, 4 amber, 5 pink)
+ *   tone  index into TONES in art.js (0 lime, 1 violet, 2 cyan, 3 orange, 4 amber, 5 pink, 6 sage)
  *   draw  function(ctx) returning SVG markup for a 400 x 500 canvas.
  *         ctx = { c, c2 (accent colours), id (gradient id prefix "…a" = accent gradient),
  *                 k (seeded random), P(x,y,w,h,r,extra) panel, bar(x,y,w,fill,h) pill }
@@ -110,28 +110,27 @@
       return o + chip(268, 112, 84, "+12.4%", c, 12);
     } },
 
-    /* TypeBlaze: typing speed test */
-    typing: { tone: 2, draw: function (x) {
-      var c = x.c, o = '<g transform="translate(46 142)">' + x.P(0, 0, 308, 118, 16, SH) + '<text x="20" y="40" font-family="Inter Tight,sans-serif" font-size="20" fill="rgba(255,255,255,.35)">the quick brown fox <tspan fill="' + WHITE + '">jumps</tspan></text>' +
-        '<rect x="20" y="52" width="3" height="22" fill="' + c + '"/>' + x.bar(30, 58, 120, "rgba(255,255,255,.14)", 8) + x.bar(20, 90, 160, "rgba(255,255,255,.14)", 8) + "</g>";
-      o += '<g transform="translate(46 282)">' + x.P(0, 0, 192, 160, 14);
-      for (var r = 0; r < 4; r++) for (var q = 0; q < 7 - (r === 3 ? 3 : 0); q++) o += '<rect x="' + (12 + q * 22 + (r === 3 ? 28 : r * 4)) + '" y="' + (14 + r * 34) + '" width="18" height="26" rx="5" fill="' + ((r + q) === 4 ? c : "rgba(255,255,255,.1)") + '"/>';
-      o += "</g>";
-      return o + '<g transform="translate(258 282)">' + x.P(0, 0, 96, 160, 14) + '<path d="M18 104A30 30 0 0 1 78 104" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9" stroke-linecap="round"/><path d="M18 104A30 30 0 0 1 66 76" fill="none" stroke="' + c + '" stroke-width="9" stroke-linecap="round"/>' +
-        '<text x="48" y="100" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="24" font-weight="600" fill="' + WHITE + '">86</text><text x="48" y="120" text-anchor="middle" ' + MONO + ' font-size="9" fill="' + INK + '">WPM</text>' + x.bar(20, 134, 56, "rgba(255,255,255,.16)", 5) + "</g>";
-    } },
-
-    /* MemoryCrunch: flashcards */
-    cards: { tone: 1, draw: function (x) {
-      var c = x.c;
-      function card(px, py, rot, front, label) {
-        return '<g transform="translate(' + px + " " + py + ") rotate(" + rot + ' 80 100)">' + x.P(0, 0, 160, 200, 16, SH) + (front ?
-          '<text x="80" y="110" text-anchor="middle" font-family="Instrument Serif,serif" font-style="italic" font-size="72" fill="' + c + '">?</text>' + x.bar(40, 150, 80, "rgba(255,255,255,.3)", 6) :
-          '<rect x="14" y="14" width="132" height="84" rx="10" fill="url(#' + x.id + 'a)" opacity=".9"/>' + x.bar(18, 118, 110, "rgba(255,255,255,.8)", 9) + x.bar(18, 138, 80, "rgba(255,255,255,.3)", 6) + '<circle cx="132" cy="176" r="10" fill="' + c + '"/><path d="M127 176l4 4 7-8" fill="none" stroke="' + DARK + '" stroke-width="2.2" stroke-linecap="round"/>') + "</g>";
-      }
-      var o = card(50, 150, -9, false) + card(190, 176, 8, true);
-      o += '<g transform="translate(60 384)">' + x.P(0, 0, 280, 52, 14) + x.bar(16, 20, 160, "rgba(255,255,255,.14)", 8) + '<rect x="16" y="20" width="108" height="8" rx="4" fill="' + c + '"/><text x="262" y="31" text-anchor="end" ' + MONO + ' font-size="11" fill="' + WHITE + '">68%</text></g>';
-      return o + chip(262, 118, 90, "12 to review", c, 10);
+    /* Rejuven Glow and Wellness: a spa. Lotus on water, stacked stones, treatment menu */
+    spa: { tone: 6, draw: function (x) {
+      var c = x.c, o = '';
+      for (var i = 0; i < 3; i++) o += '<ellipse cx="200" cy="' + (292 + i * 6) + '" rx="' + (104 + i * 34) + '" ry="' + (26 + i * 9) + '" fill="none" stroke="' + c + '" stroke-opacity="' + (0.5 - i * 0.14) + '"/>';
+      var petals = [[-62, 0], [-31, 1], [0, 2], [31, 1], [62, 0]];
+      o += '<g transform="translate(200 284)">';
+      petals.forEach(function (q) {
+        var h = 96 - q[1] * 0 - Math.abs(q[0]) * 0.5;
+        o += '<g transform="rotate(' + q[0] + ')"><path d="M0 0C-26 -' + (h * 0.45) + ' -22 -' + (h * 0.85) + ' 0 -' + h + 'C22 -' + (h * 0.85) + ' 26 -' + (h * 0.45) + ' 0 0Z" fill="' + (q[0] === 0 ? "url(#" + x.id + "a)" : SURF) + '" stroke="' + c + '" stroke-opacity="' + (q[0] === 0 ? 1 : 0.7) + '"/></g>';
+      });
+      o += '<circle r="6" fill="' + c + '"/></g>';
+      o += '<g transform="translate(60 368)"><ellipse cx="34" cy="62" rx="40" ry="12" fill="' + SURF + '" stroke="rgba(255,255,255,.22)"/><ellipse cx="34" cy="40" rx="30" ry="10" fill="' + SURF + '" stroke="rgba(255,255,255,.22)"/><ellipse cx="34" cy="22" rx="20" ry="8" fill="url(#' + x.id + 'a)"/></g>';
+      o += '<g transform="translate(176 340)">' + x.P(0, 0, 176, 108, 14, SH) + '<text x="14" y="26" ' + MONO + ' font-size="8.5" fill="' + INK + '">TREATMENTS</text>';
+      for (var r = 0; r < 3; r++) o += x.bar(14, 40 + r * 22, 78 + (r * 17) % 30, "rgba(255,255,255,.7)", 6) + x.bar(138, 40 + r * 22, 24, r === 1 ? c : "rgba(255,255,255,.3)", 6);
+      o += '<rect x="14" y="88" width="148" height="12" rx="6" fill="' + c + '"/></g>';
+      o += '<g transform="translate(300 160)"><path d="M0 70Q-14 40 0 14Q14 40 0 70Z" fill="' + c + '"/><rect x="-14" y="70" width="28" height="30" rx="6" fill="' + SURF + '" stroke="rgba(255,255,255,.22)"/></g>';
+      [[62, 150, 3], [336, 118, 2.2], [92, 214, 2], [318, 232, 3.2], [250, 96, 1.8]].forEach(function (q) {
+        o += '<path transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ')" d="M0 -3.6Q.5 -.5 3.6 0Q.5 .5 0 3.6Q-.5 .5 -3.6 0Q-.5 -.5 0 -3.6Z" fill="' + c + '" fill-opacity=".85"/>';
+      });
+      o += '<g transform="translate(36 52)"><circle cx="9" cy="9" r="9" fill="' + c + '"/><path d="M9 4.5Q13.5 9 9 13.5Q4.5 9 9 4.5Z" fill="#0b0c0d"/><text x="26" y="13" ' + MONO + ' font-size="10" fill="' + INK + '" letter-spacing="1.6">GLOW · WELLNESS</text></g>';
+      return o;
     } }
   };
 })();

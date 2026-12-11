@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------------
  * data/posts/accessible-by-default-five-habits-for-better-websites.js
- * Blog post. Category: web-development. Published: 2026-12-02. Block types: p, h, q, ul, steps, vs, swatches, stats, tip, table, checklist, timeline, proportion, contrast, example.
+ * Blog post. Category: web-development. Published: 2026-12-02. Layout: poster. Block types: p, h, vs, contrast, cards, checklist, rewrite, myths.
  * ------------------------------------------------------------------------- */
 "use strict";
 
@@ -11,143 +11,201 @@ window.CONTENT.posts.push({
   "cat": "web-development",
   "tag": "Web development",
   "date": "2026-12-02",
+  "layout": "poster",
   "title": "Accessible by default: five habits for better websites",
-  "excerpt": "Accessibility is not a final checklist. It is a set of habits that make a site better for everyone, and they cost almost nothing when you start early.",
+  "excerpt": "Accessibility is not a final audit. It is five habits that make a site better for everyone, and they cost almost nothing when you start early.",
   "body": [
     {
-      "p": "When people hear 'accessibility' they often imagine a complicated audit at the end of a project. In reality, most of it comes from a few habits applied from the start. A site that works for people using a keyboard, a screen reader or a small phone in bright sunlight is simply a better site for everyone."
+      "p": "Accessibility has a reputation problem. It sounds like a legal chore, a late-stage audit, a list of rules written for someone else. In practice it is a set of habits, and the people who benefit are not a small group at the edge. They include anyone with a cracked screen, a bright afternoon, a slow connection, a broken wrist or a baby in one arm."
+    },
+    {
+      "p": "Here are five habits we ask every team to adopt from the first day of a project. None needs special software. All of them make a site easier to build, easier to test and easier to keep working a year from now."
     },
     {
       "h": "1. Use the right element for the job"
     },
     {
-      "p": "A button should be a button, a link should be a link, and a heading should be a heading. Native elements come with keyboard support, focus handling and meaning for assistive technology built in. Replacing them with generic containers means rebuilding all of that by hand, and usually missing something."
+      "p": "A button is a button. A link is a link. A heading is a heading. Browsers already know how to make these accessible, and every time you rebuild one from a generic container you throw away free behaviour and have to recreate it by hand."
+    },
+    {
+      "p": "A real button can be reached with the Tab key, pressed with Enter or Space and announced by a screen reader as a button. A styled div does none of that until a developer adds roles, key handlers and focus rules, and they will almost always miss one."
     },
     {
       "vs": {
         "no": {
-          "t": "Generic container",
+          "t": "Rebuilt from scratch",
           "items": [
-            "A div styled to look like a button",
-            "No keyboard support by default",
-            "Screen readers cannot tell what it is"
+            "A div with a click handler",
+            "Invisible to the keyboard",
+            "No role, so a screen reader says nothing useful",
+            "More code, more bugs"
           ]
         },
         "yes": {
-          "t": "Native element",
+          "t": "Native and ready",
           "items": [
-            "A real button element",
-            "Enter and Space work automatically",
-            "Announced correctly to assistive tech"
+            "A real button or link element",
+            "Focus, Enter and Space work for free",
+            "Announced correctly everywhere",
+            "Less code to write and maintain"
           ]
         }
       }
     },
     {
-      "h": "2. Keep contrast and size comfortable"
+      "p": "The same goes for structure. Use one main heading per page and descend in order. Use lists for lists and tables for tabular data. Landmarks such as header, nav, main and footer let people skip straight to what they want, much as a sighted visitor scans the layout."
     },
     {
-      "p": "Text needs enough contrast against its background to be readable, especially for small sizes and for people with low vision. As a rule of thumb, aim for a ratio of at least 4.5 to 1 for body text. Keep body copy at a comfortable size, avoid light grey on white, and do not rely on colour alone to show state or meaning."
+      "h": "2. Make contrast and size non-negotiable"
+    },
+    {
+      "p": "If text is hard to read, nothing else matters. The common guideline asks for a contrast ratio of at least 4.5 to 1 for body text and 3 to 1 for large text. That sounds technical, but it comes down to a simple rule: if you have to squint, so will your visitors."
+    },
+    {
+      "p": "Light grey text on white is the classic offender, and it is usually chosen because it looks refined on a designer's calibrated monitor. Take the same page outside, in the sun, on a phone at half brightness, and it vanishes."
     },
     {
       "contrast": {
-        "title": "Pass or fail: how the same text looks on different backgrounds",
+        "title": "Same text, different pairings",
         "items": [
           {
             "bg": "#ffffff",
             "fg": "#14161a",
-            "label": "Dark on white"
+            "label": "Near-black on white: comfortable"
           },
           {
             "bg": "#ffffff",
             "fg": "#9a9ca3",
-            "label": "Light grey on white"
+            "label": "Light grey on white: fails for body text"
           },
           {
-            "bg": "#c6ff3d",
-            "fg": "#14161a",
-            "label": "Dark on lime"
+            "bg": "#14161a",
+            "fg": "#f2f0ea",
+            "label": "Off-white on dark: comfortable"
+          },
+          {
+            "bg": "#14161a",
+            "fg": "#5d6068",
+            "label": "Mid grey on dark: fails for body text"
           }
         ]
       }
     },
     {
-      "q": "If something is hard to use for one person, it is usually slightly harder for everyone."
+      "p": "Size matters as much as colour. Set body text at 16 pixels or larger, allow users to scale it, and make sure the layout survives being zoomed to 200 percent. Tap targets should be at least around 44 pixels square, so that a thumb can hit them without a second attempt."
     },
     {
-      "h": "3. Make everything reachable by keyboard"
+      "h": "3. Never let colour carry the message alone"
     },
     {
-      "p": "Try your own site without a mouse. Can you reach every link, open every menu and submit every form using only the Tab, Enter, Space and arrow keys? Is there always a clearly visible focus indicator showing where you are? Fix the order and the outline, and you have fixed a large part of accessibility."
+      "p": "Roughly one in twelve men and one in two hundred women have some form of colour vision difference. Even for everyone else, colour behaves differently on a dim screen or a printout. A form that marks errors only by turning a border red is easy to miss for many people."
     },
     {
-      "stats": [
+      "p": "The fix is cheap: pair colour with something else. An icon, a label, an underline or a plain sentence will do. Links inside paragraphs should be underlined or otherwise clearly different from the surrounding text, not only a slightly different shade."
+    },
+    {
+      "cards": [
         {
-          "n": "4.5:1",
-          "l": "contrast for body text"
+          "t": "Errors",
+          "d": "Add a message such as 'Enter a valid phone number' next to the field, not just a red outline.",
+          "tag": "Forms"
         },
         {
-          "n": "200%",
-          "l": "zoom your layout should survive"
+          "t": "Status",
+          "d": "Write 'Paid' or 'Pending' next to the dot, instead of relying on green and amber.",
+          "tag": "Dashboards"
         },
         {
-          "n": "Tab",
-          "l": "is all a keyboard user needs to reach every control"
+          "t": "Charts",
+          "d": "Use labels and patterns directly on the data so a legend is not the only guide.",
+          "tag": "Data"
+        },
+        {
+          "t": "Links",
+          "d": "Keep the underline in body text and make hover and focus states more than a colour shift.",
+          "tag": "Content"
         }
       ]
     },
     {
-      "ul": [
-        "Add a skip link so keyboard users can jump past the navigation",
-        "Make sure menus and dialogs can be closed with Escape",
-        "Return focus to a sensible place after a dialog closes",
-        "Never remove the focus outline without replacing it with something better"
-      ]
+      "h": "4. Respect the keyboard and show focus"
     },
     {
-      "h": "4. Describe what is not text"
+      "p": "Many people never touch a mouse: those with motor impairments, screen reader users, people who use switch devices and developers who simply prefer the keyboard. If every control cannot be reached and used with Tab, Shift+Tab, Enter, Space and Escape, the site is closed to them."
     },
     {
-      "p": "Images that carry meaning need a short, useful description. Decorative images should be hidden from assistive technology so they do not add noise. Icons that act as buttons need a label. Videos benefit from captions, and audio from a transcript. Write descriptions the way you would explain the image to a friend over the phone."
+      "p": "The most common failure is removing the focus outline because it looks untidy. Do that and a keyboard user has no idea where they are. Do not remove it. Restyle it so that it is clearly visible and fits the design, with a thick, high-contrast ring that never disappears."
     },
     {
-      "h": "5. Respect how people choose to browse"
-    },
-    {
-      "p": "Some people reduce motion because animation makes them dizzy, some zoom the page to 200 percent, and some change the default font size. A good site adapts. Honour the reduced-motion setting, use relative units so text can scale, and test that layouts do not break when zoomed."
-    },
-    {
-      "h": "Fold it into the process"
-    },
-    {
-      "p": "The cheapest accessibility fix is the one made during design. Check contrast when choosing colours, design visible focus states, and use real headings in the content structure. During development, test with a keyboard as part of every feature, and run an automated checker to catch the easy issues."
+      "p": "Order matters too. Focus should move in the order the page reads, menus and dialogs should trap focus while open and return it to the trigger when they close, and a visible link at the top should let people skip repeated navigation to reach the main content."
     },
     {
       "checklist": {
-        "title": "A five-minute keyboard test",
+        "title": "Test it in five minutes",
         "items": [
-          "Tab reaches every link and button",
-          "Focus is always clearly visible",
-          "Menus and dialogs close with Escape",
-          "Forms can be completed without a mouse",
-          "The page still works at 200 percent zoom"
+          "Put the mouse away and press Tab from the top of the page",
+          "Check that you can always see where focus is",
+          "Open and close every menu and dialog with the keyboard",
+          "Submit the main form without touching the mouse",
+          "Zoom to 200 percent and confirm nothing is cut off"
         ]
       }
     },
     {
-      "p": "Automated tools only find a portion of problems, so pair them with a quick manual pass: keyboard only, then a screen reader on the main flow, then a zoomed-in view. An hour of this on each release catches most of what matters."
+      "h": "5. Write for people, label for machines"
     },
     {
-      "ul": [
-        "Native elements first",
-        "Comfortable contrast and type size",
-        "Full keyboard access with visible focus",
-        "Meaningful text alternatives",
-        "Support for reduced motion and zoom"
+      "p": "Accessible content starts with plain, honest wording. Short sentences, familiar words and clear headings help everyone, and especially those reading in a second language or on a small screen. Avoid link text such as 'click here', which means nothing when read out of context in a list of links."
+    },
+    {
+      "p": "Images need text alternatives that describe their purpose. A product photograph needs a description of the product. A decorative flourish needs an empty alt attribute so screen readers skip it. A chart needs a short summary of what it shows, not a transcription of every point."
+    },
+    {
+      "p": "Forms need real labels attached to their fields, not placeholder text that vanishes as you type. Videos need captions, which also help anyone watching on a train with the sound off."
+    },
+    {
+      "rewrite": [
+        {
+          "before": "Click here to read more",
+          "after": "Read our pricing guide",
+          "why": "Link text should make sense on its own."
+        },
+        {
+          "before": "image1234.jpg",
+          "after": "A baker dusting flour over a tray of small chops",
+          "why": "Alt text describes the content or purpose, not the file."
+        },
+        {
+          "before": "Name (placeholder only)",
+          "after": "A visible label above the field, with an optional hint",
+          "why": "Placeholders disappear and are often too faint to read."
+        }
       ]
     },
     {
-      "p": "None of these habits are exotic. Together they make a site more robust, easier to maintain and open to more customers. It is one of the rare areas where doing the right thing and doing the practical thing are the same."
+      "myths": [
+        {
+          "myth": "Accessibility is only for a few users.",
+          "truth": "Temporary and situational limits affect nearly everyone at some point, and good habits benefit all of them."
+        },
+        {
+          "myth": "It makes sites ugly.",
+          "truth": "Good contrast, spacing and clear structure are the foundation of most well-regarded designs."
+        },
+        {
+          "myth": "An automated scanner can certify a site.",
+          "truth": "Tools catch only part of the problems. Manual keyboard and screen reader checks are still needed."
+        }
+      ]
+    },
+    {
+      "h": "Start small, keep going"
+    },
+    {
+      "p": "You do not need to fix an entire site in a day. Pick one habit this week, such as keyboard focus or link wording, and apply it to every new page. Add the five-minute keyboard test to your release routine and review a screen reader pass on the main journey once in a while."
+    },
+    {
+      "p": "Accessibility is a practice rather than a certificate. Teams that adopt it early find it is mostly about taking care, and a site made with care is usually faster, clearer and easier to maintain."
     }
   ]
 });

@@ -1,6 +1,7 @@
 /* ---------------------------------------------------------------------------
  * data/posts/planning-a-month-of-content-without-burning-out.js
- * Blog post. Category: social-media. Published: 2026-11-11. Block types: p, h, q, ul, steps, vs, swatches, stats, tip, table, checklist, timeline, proportion, contrast, example.
+ * Blog post. Category: social-media. Published: 2026-11-11. Layout: guide.
+ * Block types: p, h, ul, stats, proportion, table, steps, timeline, checklist, tip.
  * ------------------------------------------------------------------------- */
 "use strict";
 
@@ -11,150 +12,45 @@ window.CONTENT.posts.push({
   "cat": "social-media",
   "tag": "Social media",
   "date": "2026-11-11",
+  "layout": "guide",
   "title": "Planning a month of content without burning out",
-  "excerpt": "Consistency beats intensity. A simple monthly plan, built on a few repeatable themes, keeps your feed active without constant scrambling.",
+  "excerpt": "Consistency beats intensity. A practical monthly routine, built on a realistic ceiling and a few repeatable themes, keeps your feed active without constant scrambling.",
   "body": [
-    {
-      "p": "Most brands do not fail at social media because they lack ideas. They fail because posting depends on motivation, and motivation comes and goes. A light planning routine takes the pressure off and makes showing up regular, even when things get busy."
-    },
-    {
-      "h": "Choose a few content pillars"
-    },
-    {
-      "p": "Pillars are the recurring themes you will talk about. Three or four is enough. For a design studio they might be behind-the-scenes work, practical tips, finished projects and client stories. Pillars stop you staring at a blank page, because every post fits a familiar box."
-    },
-    {
-      "proportion": {
-        "title": "An example content mix",
-        "items": [
-          [
-            "Tips",
-            40,
-            "#c6ff3d"
-          ],
-          [
-            "Work",
-            30,
-            "#7c6cff"
-          ],
-          [
-            "Behind the scenes",
-            20,
-            "#ff8f5c"
-          ],
-          [
-            "Offers",
-            10,
-            "#f2f0ea"
-          ]
-        ]
-      }
-    },
-    {
-      "h": "Plan the month in one sitting"
-    },
-    {
-      "p": "Block out a couple of hours at the start of the month. List the dates you want to post, assign a pillar to each one and write a rough idea beside it. Do not aim for perfect copy yet. The aim is to remove the daily question of what to post."
-    },
-    {
-      "steps": [
-        {
-          "t": "Pillars",
-          "d": "Pick three or four themes you can talk about all year."
-        },
-        {
-          "t": "Dates",
-          "d": "Mark launches and events, then fill the remaining slots."
-        },
-        {
-          "t": "Batch",
-          "d": "Write all captions, then make all visuals, then schedule."
-        },
-        {
-          "t": "Review",
-          "d": "Keep what worked and drop what did not."
-        }
-      ]
-    },
-    {
-      "ul": [
-        "Decide how often you can realistically post, then reduce it slightly",
-        "Mark launches, events and deadlines first",
-        "Fill the remaining slots with pillar ideas",
-        "Leave one or two flexible slots for timely news"
-      ]
-    },
-    {
-      "q": "A schedule you can keep is better than an ambitious one you abandon."
-    },
-    {
-      "h": "Batch the work"
-    },
-    {
-      "p": "Creating in batches is far more efficient than making one post at a time. Write all the captions together, then design all the visuals using your templates, then schedule everything. Switching between tasks costs energy, so do similar tasks in one go."
-    },
-    {
-      "timeline": [
-        {
-          "t": "Week 1",
-          "d": "Plan the month and write captions"
-        },
-        {
-          "t": "Week 2",
-          "d": "Design visuals from templates"
-        },
-        {
-          "t": "Week 3",
-          "d": "Schedule and prepare replies"
-        },
-        {
-          "t": "Week 4",
-          "d": "Review results and adjust"
-        }
-      ]
-    },
-    {
-      "h": "Reuse and repurpose"
-    },
-    {
-      "p": "One idea can become several posts. A case study can turn into a carousel, a short quote, a behind-the-scenes photo and a blog article. Repurposing is not lazy. It meets people in the formats they prefer and gives good ideas more time to be seen."
-    },
-    {
-      "stats": [
-        {
-          "n": "3–4",
-          "l": "content pillars is enough"
-        },
-        {
-          "n": "1",
-          "l": "idea can become several posts"
-        },
-        {
-          "n": "10",
-          "l": "minutes a day to reply and engage"
-        }
-      ]
-    },
-    {
-      "p": "A simple way to repurpose is to start with one longer piece, such as an article or a case study, and pull it apart. A key quote becomes a graphic, three tips become a carousel, a behind-the-scenes detail becomes a story. You do the thinking once and get a week of material from it."
-    },
-    {
-      "h": "Leave room to respond"
-    },
-    {
-      "p": "Social media is a conversation. Set aside a few minutes a day to reply to comments and messages. These small interactions often build more loyalty than the posts themselves."
-    },
-    {
-      "h": "Review and adjust"
-    },
-    {
-      "p": "At the end of the month, look at which posts people responded to and which fell flat. Keep what works, drop what does not and let the next plan be a little smarter than the last."
-    },
-    {
-      "tip": "Plan one post fewer than you think you can manage. Hitting a lighter schedule feels good and builds the habit, while missing an ambitious one feels like failure."
-    },
-    {
-      "p": "Done well, planning does not make content stiff. It frees up your attention so the posts you do make can be thoughtful, and so you can keep going for the long run."
-    }
+    {"p": "Most small brands do not stall on social media because they run out of ideas. They stall because posting depends on mood. In a good week the feed is busy, then a client project lands, the power goes out for two days, or data runs low, and the account goes quiet for three weeks. The audience notices the gap long before you do."},
+    {"p": "A monthly plan is the cure, but only if it is a plan you can actually keep. This guide walks through six decisions in the order we make them for clients: how much you can sustain, what you will talk about, where each post lands, how to produce it in batches, how to protect the plan from real life, and how to close the month so the next one is easier."},
+    {"h": "Set a ceiling before you set a target"},
+    {"p": "The usual advice starts with a posting frequency, and that is the wrong end to begin from. Start instead with the hours you can honestly give to content each week, after client work, admin and rest. Be pessimistic. If you think you have five hours, plan for three, because the extra two will be eaten by the first busy fortnight."},
+    {"p": "Then work out what an hour buys you. A single image post with a considered caption might take forty minutes from idea to scheduled. A carousel might take two hours. A short video with editing can take three or more. Once you know these costs for your own team, the number of posts you can sustain becomes arithmetic instead of ambition."},
+    {"p": "The figures below are a worked example for a two-person studio, not a benchmark. Swap in your own numbers. The point is the shape of the calculation: hours available, minus a buffer, divided by the cost of each format."},
+    {"stats": [{"n": "3 hrs", "l": "example weekly content budget after a one-hour buffer"}, {"n": "2 + 1", "l": "example split: two quick posts and one heavier piece"}, {"n": "12", "l": "pieces to plan for a four-week month in this example"}]},
+    {"p": "If the arithmetic gives you three posts a week, plan three. A feed that publishes three solid posts every week for a year will outperform one that publishes daily for a month and then disappears. Frequency is something you can raise later, once the routine holds without effort."},
+    {"h": "Choose pillars and decide their weight"},
+    {"p": "Pillars are the recurring themes your content returns to. They answer the question you will otherwise ask every Monday morning: what should we post today? Three or four is plenty. More than that and the feed starts to feel scattered, because no single theme appears often enough to be recognised."},
+    {"p": "Good pillars come from your customers, not from your own interests. List the questions people ask before they buy, the objections that slow a decision, and the moments when clients say they were pleased. Group those into themes. For a design and development studio, that might become teaching, finished work, behind the scenes and client results."},
+    {"p": "Then give each pillar a weight. Equal weight is rarely right. If your goal this quarter is enquiries, you may want more proof and fewer personal posts. If your goal is to be known, teaching content that people save and share may deserve the largest slice. Write the weights down so that a decision made calmly in week one is not undone by a panicky decision in week three."},
+    {"proportion": {"title": "Example monthly mix for a service business", "items": [["Teach", 35, "#c6ff3d"], ["Show finished work", 25, "#9b8cff"], ["Proof and results", 20, "#3dd8e6"], ["Offer or invitation", 10, "#ff8f5c"], ["Personality", 10, "#f2f0ea"]]}},
+    {"p": "Treat the mix as a guide over a month, not a rule for every week. If you reach the end of the month and the offer slice is thin, that is useful information, not a failure. Adjust the following month."},
+    {"h": "Build the calendar around fixed slots"},
+    {"p": "Instead of choosing a topic for each date, give each weekday a standing job and let topics fill the slots. A teaching post on Mondays, finished work on Wednesdays and proof on Fridays means you never begin from a blank page. You are only ever answering a narrow question: which tip, which project, which result."},
+    {"p": "Keep the calendar somewhere everyone can see it. A shared spreadsheet is enough. Give each row a date, pillar, working title, format, owner and status. The status column matters more than it looks, because it shows at a glance which posts are idea-only, drafted, designed or scheduled, and where the bottleneck sits."},
+    {"p": "Also mark the dates that are fixed in the world: public holidays, trade events, your own launches, and the periods when customers are busy or travelling. In many Nigerian markets, end-of-year and festive weeks change how people use their phones, and a plan that ignores them will fight the audience's attention instead of working with it."},
+    {"table": {"head": ["Column", "What goes in it", "Why it helps"], "rows": [["Date and slot", "The day and the standing job for that day", "Removes the blank-page decision"], ["Working title", "Five words that name the idea", "Makes the plan scannable"], ["Format", "Image, carousel, short video, text", "Shows how heavy the month is"], ["Owner", "One named person", "Stops tasks belonging to everyone and no one"], ["Status", "Idea, drafted, designed, scheduled", "Reveals the real bottleneck"], ["Link or asset", "Folder link for files and captions", "Saves hunting on posting day"]]}},
+    {"h": "Batch the work in the right order"},
+    {"p": "Producing posts one at a time means switching between thinking, writing, designing and posting dozens of times a month. Each switch costs focus. Batching groups the same kind of work into one session, so you write all the captions together while you are already in a writing frame of mind, then design all the visuals together with the template open."},
+    {"p": "The order matters. Writing comes first because words often decide the layout. Design comes second, using your templates. Review comes third, ideally the next day when you can see mistakes with fresh eyes. Scheduling comes last and takes minutes. Two half-days a month, one for writing and one for design, usually beats a scattering of rushed evenings."},
+    {"steps": [{"t": "Gather", "d": "Collect photos, screenshots, quotes and numbers from the month's work into one folder before you begin."}, {"t": "Write", "d": "Draft every caption and slide text in a single sitting, working through the calendar row by row."}, {"t": "Design", "d": "Drop the text into your templates and export everything in one pass."}, {"t": "Review", "d": "Come back the next day, read each post aloud and fix spelling, links and anything unclear."}, {"t": "Schedule", "d": "Load the finished posts into your scheduler and mark each row as scheduled."}]},
+    {"p": "Batching also protects you against the unreliable parts of working life. If the connection drops or the power is out on posting day, the content is already queued. That alone removes a surprising amount of stress."},
+    {"h": "Leave room for the unplanned"},
+    {"p": "A plan that is full to the edges will break the first time something interesting happens. A client sends kind feedback, a project launches early, a news story touches your industry. If you have no space for these, you either ignore them or wreck the calendar to include them."},
+    {"p": "Plan roughly three posts in four and keep the last one open. Label the open slot as flexible in the calendar. If nothing arrives, fill it from a small bank of evergreen posts you keep in reserve: a tip that never goes out of date, a behind-the-scenes photo, a repost of your best-performing piece with a fresh angle."},
+    {"p": "Build that reserve gradually. Whenever you finish a batch with time to spare, make one extra evergreen post and store it. Within a quarter you will have a safety net of six or eight pieces, and the fear of missing a day fades. The following timeline shows how a month can be paced so the heavy lifting happens early and the end of the month stays light."},
+    {"timeline": [{"t": "Days 1 to 3", "d": "Review last month, pick the pillars and weights, and fill the calendar with working titles"}, {"t": "Days 4 to 8", "d": "Writing batch: captions, slide text and any scripts"}, {"t": "Days 9 to 12", "d": "Design batch: templates filled, images exported, short videos edited"}, {"t": "Days 13 to 14", "d": "Review and schedule the first three weeks"}, {"t": "Days 15 to 25", "d": "Publish, reply to comments, and capture new material for next month"}, {"t": "Days 26 to 30", "d": "Schedule the final week, review results and note what to change"}]},
+    {"h": "Close the month with a short review"},
+    {"p": "Planning only improves if you look back. A thirty-minute review at the end of each month is enough. Open your platform insights, list the three posts that did best and the three that did worst, and write one sentence about why. Look for patterns in topic, format and opening line instead of judging single posts."},
+    {"p": "Be honest about the process as well as the results. Which posts were late? Which batch took twice as long as expected? Which pillar felt forced? These answers shape next month's ceiling far more than any engagement figure. If you missed three posts, the fix is almost never to try harder. It is to plan fewer, or to simplify the format."},
+    {"p": "Keep the review notes in the same document as the calendar. Over time they become a record of what your audience responds to and what your team can really deliver, which is worth more than any generic advice, including this guide."},
+    {"checklist": {"title": "End-of-month review: tick as you go", "items": ["Listed the top three and bottom three posts and one reason for each", "Compared the real mix of pillars with the planned mix", "Noted which batch ran over time and why", "Counted posts published against posts planned", "Stored any spare evergreen posts in the reserve folder", "Chose one change to try next month, and only one"]}},
+    {"tip": "Pick one change per month. If you alter the mix, the format and the posting days at once, you will never know which change helped."},
+    {"p": "Your next step is small. Open a blank spreadsheet today, add the six columns from the calendar table, and fill in only the next four weeks with working titles. Do not design anything yet. Once the titles exist, the rest of the month becomes a series of small, manageable jobs, and the account stays active whether you feel motivated or not."}
   ]
 });

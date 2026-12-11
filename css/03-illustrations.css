@@ -54,8 +54,10 @@
 .svc-row .n { padding-top: 0; }
 .svc-row p { padding-top: 0; }
 .svc-ico { justify-self: end; display: grid; place-items: center; width: 5.5rem; height: 5.5rem; border: 1px solid var(--line); border-radius: 0.875rem; background: radial-gradient(circle at 30% 20%, rgb(198 255 61 / .10), transparent 60%), var(--bg-2); transition: transform .5s var(--ease), border-color .3s; }
-.svc-row:hover .svc-ico { transform: rotate(-6deg) scale(1.06); border-color: var(--acc); }
-.svc-row:hover { padding-left: 1rem; }
+@media (hover: hover) {.svc-row:hover .svc-ico{ transform: rotate(-6deg) scale(1.06); border-color: var(--acc); }}
+@media (hover: none) {.svc-row:active .svc-ico{ transform: rotate(-6deg) scale(1.06); border-color: var(--acc); }}
+@media (hover: hover) {.svc-row:hover{ padding-left: 1rem; }}
+@media (hover: none) {.svc-row:active{ padding-left: 1rem; }}
 
 /* Process: icons */
 

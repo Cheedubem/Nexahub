@@ -60,7 +60,9 @@ views.project = function (slug) {
   var p = C.projects[i], next = C.projects[(i + 1) % C.projects.length];
   var secs = [["Overview", p.overview], ["Problem", p.problem], ["Design process", p.designProcess], ["Engineering", p.engineering], ["Challenges", p.challenges], ["Outcome", p.outcome]]
     .filter(function (s) { return s[1]; });
-  var links = p.links.map(function (l) { return '<a class="btn solid" href="' + esc(safeHref(l.href)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + " ↗</a>"; }).join(" ");
+  var links = p.links.map(function (l) {
+    if (!l.href) return '<span class="btn solid is-soon" role="link" aria-disabled="true" title="Link coming soon">' + esc(l.label) + ' <small>· coming soon</small></span>';
+    return '<a class="btn solid" href="' + esc(safeHref(l.href)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + " ↗</a>"; }).join(" ");
   return '<div class="case-top"><a class="back" href="#/work">← All work</a><h1 class="h-xl"><span class="line"><span>' + esc(p.name) + "</span></span></h1>" +
     '<dl class="case-meta"><div><dt>Category</dt><dd>' + esc(C.categories[p.category]) + "</dd></div>" +
     (p.date ? "<div><dt>Date</dt><dd>" + esc(p.date) + "</dd></div>" : "") +

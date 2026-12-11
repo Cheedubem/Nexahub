@@ -1,6 +1,7 @@
 /* ---------------------------------------------------------------------------
  * data/projects.js
  * Every project. Newest or most important first; `featured: true` shows it on the home page.
+ * ILLUSTRATION ONLY: websites and social-media projects show their illustration. Only projects with `useCover: true` show a cover image.
  * COVER IMAGES: save a 1600x2000 JPG as img/projects/<slug>.jpg (slug = the name below) and it is picked
  * up automatically. The `cover` field is only a fallback; leave it empty for new projects.
  * Empty fields (technologies, date, problem...) are simply not shown.
@@ -10,56 +11,6 @@
 /* `art` picks a custom thumbnail scene from js/art-motifs.js (optional) */
 window.CONTENT.projects = [
     /* In-progress projects: replace summary/overview and add problem, designProcess or engineering, outcome, cover and links as they are ready. Remove inProgress when done. */
-    {
-      slug: "wakaa", art: "tracker", status: "wip", inProgress: true, featured: true, name: "Wakaa", category: "full-stack", date: "",
-      summary: "A logistics platform for booking transport, finding available vehicles and tracking deliveries.",
-      cover: "", technologies: [],
-      overview: "Wakaa is a logistics platform that makes booking and tracking simple. People can find available transport, book it in a few steps and follow the journey from pickup to delivery.",
-      problem: "Arranging transport is often slow and uncertain: finding an available vehicle, agreeing details and then not knowing where the goods are. Wakaa brings availability, booking and tracking into one clear flow.",
-      engineering: "Built as a web platform around three core flows: searching for available transport, booking, and live tracking. The focus is on fast, low-friction booking and status updates people can trust.",
-      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
-      links: []
-    },
-    {
-      slug: "apologia", art: "scripture", status: "wip", inProgress: true, featured: true, name: "Apologia", category: "web-development", date: "",
-      summary: "A Catholic apologetics website that teaches people how to explain and defend the Catholic faith.",
-      cover: "", technologies: [],
-      overview: "Apologia is a Catholic apologetics site that helps people understand and defend the Catholic position, with clear, well-organised teaching they can learn from and share.",
-      problem: "Good apologetics material is often scattered across books, videos and long articles, which makes it hard for newcomers to learn step by step. Apologia organises it into a clear path.",
-      engineering: "Built as a content-focused website with readable long-form pages, simple navigation by topic and a calm design that keeps attention on the teaching.",
-      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
-      links: []
-    },
-    {
-      slug: "sabitax", art: "calc", status: "wip", inProgress: true, featured: true, name: "Sabitax", category: "full-stack", date: "",
-      summary: "A platform that explains Nigeria’s new tax laws in plain language and calculates your tax from your bank statements.",
-      cover: "", technologies: [],
-      overview: "Sabitax teaches Nigerians about the new tax laws in plain language, and can automatically calculate their taxes when they upload their bank statements.",
-      problem: "Tax rules are confusing, and many people are unsure what they owe or how the new laws affect them. Sabitax explains the rules clearly and removes the manual work of calculating.",
-      engineering: "Combines an educational section with a calculator that reads bank statement data and applies the tax rules automatically. Careful handling of financial data and clear, readable results are central to the design.",
-      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
-      links: []
-    },
-    {
-      slug: "day-one", art: "video", status: "wip", inProgress: true, featured: true, name: "Day One", category: "web-development", date: "",
-      summary: "A video log platform for recording a short video each day to track your fitness progress.",
-      cover: "", technologies: [],
-      overview: "Day One is a video log platform where you record a short video every day to track your fitness progress, so changes you cannot see in the mirror become obvious over time.",
-      problem: "Progress is hard to notice day to day, and photos or notes rarely tell the full story. A daily video makes consistency easy to keep and progress easy to see.",
-      engineering: "Built as a web app centred on a simple daily recording flow, a timeline of past entries and easy playback, with the daily habit kept as light as possible.",
-      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
-      links: []
-    },
-    {
-      slug: "stash", art: "share", status: "wip", inProgress: true, featured: true, name: "Stash", category: "full-stack", date: "",
-      summary: "A web version of file-sharing apps like Xender: send files between devices and share them with links.",
-      cover: "", technologies: [],
-      overview: "Stash is like Xender for the web. It lets you share files between devices and send them to anyone with a link, with nothing to install.",
-      problem: "Sharing files across phones, laptops and other people usually means installing an app, using cables or going through chat apps that compress everything. Stash makes it as simple as opening a page.",
-      engineering: "Built as a web app for fast uploads and downloads, with shareable links for each file. Transfer speed and a very simple interface are the priorities.",
-      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
-      links: []
-    },
     {
       slug: "vantage-ventures", art: "dash", status: "real", featured: true,
       name: "Vantage Ventures", category: "web-development", date: "",
@@ -73,28 +24,65 @@ window.CONTENT.projects = [
       links: [{ kind: "live", label: "Visit live site", href: "https://vantage-ventures-official.vercel.app/" }]
     },
     {
-      slug: "typeblaze", art: "typing", status: "real", featured: false,
-      name: "TypeBlaze", category: "web-development", date: "",
-      summary: "A typing speed game with timed challenges and leaderboards for improving accuracy.",
-      cover: "https://adimonye-chidubem.vercel.app/typing.jpg",
-      technologies: [],
-      overview: "A typing speed game with timed challenges and leaderboards to help players improve their accuracy.",
-      problem: "Most typing practice is dull, so people stop before they improve. The goal was a game that makes accuracy and speed feel like a challenge worth repeating.",
-      engineering: "Timed rounds, live accuracy feedback and leaderboards, built with plain, fast front-end code so every keystroke registers instantly.",
-      outcome: "A focused typing game where players can see their speed and accuracy improve over time and compete for a place on the leaderboard.",
-      links: [{ kind: "live", label: "Play TypeBlaze", href: "https://type-blaze-game.vercel.app/" }]
+      slug: "rejuven-glow", art: "spa", status: "real", featured: true,
+      name: "Rejuven Glow and Wellness", category: "web-development", date: "",
+      summary: "A calm, easy-to-book website for a spa and wellness studio in Abuja, Nigeria.",
+      cover: "", technologies: [],
+      overview: "Rejuven Glow and Wellness is a spa in Abuja, Nigeria. The website presents its treatments clearly and makes it easy for new clients to see what is on offer and get in touch.",
+      problem: "Spa clients decide quickly, often on their phone. The site needed to feel calm and trustworthy, show the treatments without clutter and make booking an enquiry take seconds.",
+      engineering: "A responsive website with a soft, spacious design, a clear treatment menu and simple contact and booking actions that work well on mobile.",
+      outcome: "A relaxed, professional home for the spa online, where clients can browse treatments and reach out in a few taps.",
+      links: [{ kind: "live", label: "Visit live site", href: "" }]
     },
     {
-      slug: "memorycrunch", art: "cards", status: "real", featured: false,
-      name: "MemoryCrunch", category: "web-development", date: "",
-      summary: "A card-matching memory game for focus and recall.",
-      cover: "https://adimonye-chidubem.vercel.app/memory.jpg",
-      technologies: [],
-      overview: "A card-matching memory game built to exercise focus and recall.",
-      problem: "A memory game only works if it feels fair and fast. The challenge was making card flips, matches and resets feel immediate and satisfying.",
-      engineering: "A card-matching game with smooth flip animations and simple scoring logic, built to run well on phones as well as desktops.",
-      outcome: "A light, replayable game that exercises focus and recall in short sessions.",
-      links: [{ kind: "live", label: "Play MemoryCrunch", href: "https://memory-crunch-game.vercel.app/" }]
+      slug: "wakaa", art: "tracker", status: "wip", inProgress: true, featured: true, name: "Wakaa", category: "full-stack", date: "",
+      summary: "A logistics platform for booking transport, finding available vehicles and tracking deliveries.",
+      cover: "", technologies: [],
+      overview: "Wakaa is a logistics platform that makes booking and tracking simple. People can find available transport, book it in a few steps and follow the journey from pickup to delivery.",
+      problem: "Arranging transport is often slow and uncertain: finding an available vehicle, agreeing details and then not knowing where the goods are. Wakaa brings availability, booking and tracking into one clear flow.",
+      engineering: "Built as a web platform around three core flows: searching for available transport, booking, and live tracking. The focus is on fast, low-friction booking and status updates people can trust.",
+      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
+      links: [{ kind: "live", label: "View project", href: "" }]
+    },
+    {
+      slug: "apologia", art: "scripture", status: "wip", inProgress: true, featured: true, name: "Apologia", category: "web-development", date: "",
+      summary: "A Catholic apologetics website that teaches people how to explain and defend the Catholic faith.",
+      cover: "", technologies: [],
+      overview: "Apologia is a Catholic apologetics site that helps people understand and defend the Catholic position, with clear, well-organised teaching they can learn from and share.",
+      problem: "Good apologetics material is often scattered across books, videos and long articles, which makes it hard for newcomers to learn step by step. Apologia organises it into a clear path.",
+      engineering: "Built as a content-focused website with readable long-form pages, simple navigation by topic and a calm design that keeps attention on the teaching.",
+      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
+      links: [{ kind: "live", label: "View project", href: "" }]
+    },
+    {
+      slug: "sabitax", art: "calc", status: "wip", inProgress: true, featured: true, name: "Sabitax", category: "full-stack", date: "",
+      summary: "A platform that explains Nigeria’s new tax laws in plain language and calculates your tax from your bank statements.",
+      cover: "", technologies: [],
+      overview: "Sabitax teaches Nigerians about the new tax laws in plain language, and can automatically calculate their taxes when they upload their bank statements.",
+      problem: "Tax rules are confusing, and many people are unsure what they owe or how the new laws affect them. Sabitax explains the rules clearly and removes the manual work of calculating.",
+      engineering: "Combines an educational section with a calculator that reads bank statement data and applies the tax rules automatically. Careful handling of financial data and clear, readable results are central to the design.",
+      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
+      links: [{ kind: "live", label: "View project", href: "" }]
+    },
+    {
+      slug: "day-one", art: "video", status: "wip", inProgress: true, featured: true, name: "Day One", category: "web-development", date: "",
+      summary: "A video log platform for recording a short video each day to track your fitness progress.",
+      cover: "", technologies: [],
+      overview: "Day One is a video log platform where you record a short video every day to track your fitness progress, so changes you cannot see in the mirror become obvious over time.",
+      problem: "Progress is hard to notice day to day, and photos or notes rarely tell the full story. A daily video makes consistency easy to keep and progress easy to see.",
+      engineering: "Built as a web app centred on a simple daily recording flow, a timeline of past entries and easy playback, with the daily habit kept as light as possible.",
+      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
+      links: [{ kind: "live", label: "View project", href: "" }]
+    },
+    {
+      slug: "stash", art: "share", status: "wip", inProgress: true, featured: false, name: "Stash", category: "full-stack", date: "",
+      summary: "A web version of file-sharing apps like Xender: send files between devices and share them with links.",
+      cover: "", technologies: [],
+      overview: "Stash is like Xender for the web. It lets you share files between devices and send them to anyone with a link, with nothing to install.",
+      problem: "Sharing files across phones, laptops and other people usually means installing an app, using cables or going through chat apps that compress everything. Stash makes it as simple as opening a page.",
+      engineering: "Built as a web app for fast uploads and downloads, with shareable links for each file. Transfer speed and a very simple interface are the priorities.",
+      outcome: "Currently in progress. Launch details, screens and results will be added here soon.",
+      links: [{ kind: "live", label: "View project", href: "" }]
     },
     {
       slug: "real-estate-community", status: "real", featured: false,
@@ -109,7 +97,7 @@ window.CONTENT.projects = [
       links: [{ kind: "behance", label: "View on Behance", href: "https://www.behance.net/gallery/247909007/Social-Media-Design-Real-Estate-Community" }]
     },
     {
-      slug: "helios-dynamics", status: "real", featured: false,
+      slug: "helios-dynamics", useCover: true, status: "real", featured: false,
       name: "Helios Dynamics", category: "branding", date: "",
       summary: "Branding project for Helios Dynamics.",
       cover: "https://mir-s3-cdn-cf.behance.net/projects/404/4471ce240276829.Y3JvcCw0MTQzLDMyNDEsMTE2OSww.png",
@@ -121,7 +109,7 @@ window.CONTENT.projects = [
       links: [{ kind: "behance", label: "View on Behance", href: "https://www.behance.net/gallery/240276829/Branding-Project-Helios-Dynamics" }]
     },
     {
-      slug: "bened-studio", status: "real", featured: false,
+      slug: "bened-studio", useCover: true, status: "real", featured: false,
       name: "Bened Studio", category: "branding", date: "",
       summary: "Branding work for Bened Studio, a branding agency.",
       cover: "https://mir-s3-cdn-cf.behance.net/projects/404/a1a09c226253625.Y3JvcCwyMDgwLDE2MjYsMCwyMjY.jpg",
@@ -133,7 +121,7 @@ window.CONTENT.projects = [
       links: [{ kind: "behance", label: "View on Behance", href: "https://www.behance.net/gallery/226253625/Bened-Studio-Branding-Agency" }]
     },
     {
-      slug: "odiukos-kitchen", status: "real", featured: false,
+      slug: "odiukos-kitchen", useCover: true, status: "real", featured: false,
       name: "Odiuko's Kitchen", category: "branding", date: "",
       summary: "Branding for Odiuko's Kitchen.",
       cover: "https://mir-s3-cdn-cf.behance.net/projects/404/af6add225943913.Y3JvcCwxMzgwLDEwNzksMCww.jpg",
@@ -145,7 +133,7 @@ window.CONTENT.projects = [
       links: [{ kind: "behance", label: "View on Behance", href: "https://www.behance.net/gallery/225943913/Branding-Odiukos-Kitchen" }]
     },
     {
-      slug: "percy-consults", status: "real", featured: false,
+      slug: "percy-consults", useCover: true, status: "real", featured: false,
       name: "Percy Consults", category: "branding", date: "",
       summary: "Brand identity design for Percy Consults.",
       cover: "https://mir-s3-cdn-cf.behance.net/projects/404/cd95ba223298865.Y3JvcCwxODI2LDE0MjgsMTEzLDQxMQ.jpg",
@@ -229,7 +217,7 @@ window.CONTENT.projects = [
       links: [{ kind: "behance", label: "View on Behance", href: "https://www.behance.net/gallery/216910009/Swift-Exchange-Currency-Exchange-Social-Media-Design" }]
     },
     {
-      slug: "catchy-bakery", status: "real", featured: false,
+      slug: "catchy-bakery", useCover: true, status: "real", featured: false,
       name: "Catchy Bakery", category: "branding", date: "",
       summary: "Brand guidelines, logo and typography for Catchy Bakery.",
       cover: "https://mir-s3-cdn-cf.behance.net/projects/404/8ff952181607775.Y3JvcCwxMTYyLDkwOSwxMjYsNTk4.png",

@@ -36,6 +36,18 @@ function visualBlock(b) {
   if (b.example) return '<figure class="bx-ex"><figcaption>' + esc(b.example.title) + '</figcaption><div class="ex-row">' + b.example.items.map(function (i) {
     return '<div class="ex ' + (i.good ? "good" : "bad") + '"><div class="ex-h"><span class="ex-av" aria-hidden="true"></span><b>yourbrand</b><em>' + esc(i.label) + "</em></div><p>" + esc(i.text) + '</p><div class="ex-f" aria-hidden="true"><i></i><i></i><i></i></div></div>';
   }).join("") + "</div></figure>";
+  /* ---- v2 layouts: each article type has its own block ---- */
+  if (b.ranked) return '<ol class="bx-rk">' + b.ranked.map(function (r, n) { return '<li><span class="rk-n" aria-hidden="true">' + pad(n + 1) + "</span><div><b>" + esc(r.t) + "</b><p>" + esc(r.d) + "</p></div></li>"; }).join("") + "</ol>";
+  if (b.qa) return '<div class="bx-qa">' + b.qa.map(function (r) { return '<div class="qa"><p class="qa-q"><i aria-hidden="true">Q</i>' + esc(r.q) + '</p><p class="qa-a"><i aria-hidden="true">A</i>' + esc(r.a) + "</p></div>"; }).join("") + "</div>";
+  if (b.myths) return '<div class="bx-my">' + b.myths.map(function (r) { return '<div class="my"><div class="my-m"><span class="mono">Myth</span><p>' + esc(r.myth) + '</p></div><div class="my-t"><span class="mono">Reality</span><p>' + esc(r.truth) + "</p></div></div>"; }).join("") + "</div>";
+  if (b.terms) return '<dl class="bx-gl">' + b.terms.map(function (r) { return "<div><dt>" + esc(r.t) + "</dt><dd>" + esc(r.d) + "</dd></div>"; }).join("") + "</dl>";
+  if (b.rewrite) return '<div class="bx-rw">' + b.rewrite.map(function (r) { return '<div class="rw"><p class="rw-b"><span class="mono">Before</span>' + esc(r.before) + '</p><p class="rw-a"><span class="mono">After</span>' + esc(r.after) + "</p>" + (r.why ? '<p class="rw-w">' + esc(r.why) + "</p>" : "") + "</div>"; }).join("") + "</div>";
+  if (b.fact) return '<figure class="bx-fact"><b>' + esc(b.fact.n) + "</b><figcaption><strong>" + esc(b.fact.l) + "</strong>" + (b.fact.d ? "<span>" + esc(b.fact.d) + "</span>" : "") + "</figcaption></figure>";
+  if (b.cards) return '<div class="bx-cd">' + b.cards.map(function (r, n) { return '<div class="cd"><span class="mono">' + esc(r.tag || pad(n + 1)) + "</span><b>" + esc(r.t) + "</b><p>" + esc(r.d) + "</p></div>"; }).join("") + "</div>";
+  if (b.week) return '<div class="bx-wk" role="list">' + b.week.map(function (r) { return '<div class="wk" role="listitem"><span class="mono">' + esc(r.day) + "</span><b>" + esc(r.t) + "</b><p>" + esc(r.d) + "</p></div>"; }).join("") + "</div>";
+  if (b.slides) return '<div class="bx-sl" tabindex="0" aria-label="Carousel slides, scroll sideways">' + b.slides.map(function (r, n) { return '<div class="sl"><span class="mono">' + (n + 1) + " / " + b.slides.length + "</span><b>" + esc(r.t) + "</b><p>" + esc(r.d) + "</p></div>"; }).join("") + "</div>";
+  if (b.metrics) return '<div class="bx-mt">' + b.metrics.map(function (r) { return '<div class="mt"><b>' + esc(r.t) + "</b><p>" + esc(r.d) + '</p><span class="mt-do"><i class="mono">Do this</i>' + esc(r.do) + "</span></div>"; }).join("") + "</div>";
+  if (b.pull) return '<p class="bx-pull">' + esc(b.pull) + "</p>";
   if (b.tip) return '<aside class="bx-tip"><span class="mono">Tip</span><p>' + esc(b.tip) + "</p></aside>";
   return "";
 }
@@ -73,8 +85,15 @@ views.post = function (slug) {
     if (b.p === undefined) return visualBlock(b);
     return "<p>" + esc(b.p) + "</p>";
   }).join("");
-  return '<div class="read-bar" id="read-bar" aria-hidden="true"><i></i></div><article class="post"><header class="post-h wrap"><a class="back" href="#/blog">← All articles</a><span class="pcv-tag mono inline">' + esc(p.tag) + '</span><h1 class="post-t">' + esc(p.title) + '</h1><p class="post-ex">' + esc(p.excerpt) + '</p><div class="post-m mono"><span>NexaHub</span><i></i><span>' + esc(fmtDate(p.date)) + "</span><i></i><span>" + readMins(p) + " min read</span></div></header>" +
-    '<div class="wrap"><div class="post-cover">' + postCover(p, "wide") + (p.credit ? '<small class="credit">Photo by ' + esc(p.credit) + ' on Unsplash</small>' : "") + '</div><div class="prose">' + body + "</div></div></article>" +
+  var toc = "";
+  if (p.layout === "guide") {
+    var hs = p.body.filter(function (b) { return b.h; });
+    toc = '<nav class="toc" aria-label="In this guide"><span class="mono">In this guide</span>' + hs.map(function (b, n) { return '<a href="#/blog/' + esc(p.slug) + '" data-sec="' + n + '"><i>' + pad(n + 1) + "</i>" + esc(b.h) + "</a>"; }).join("") + "</nav>";
+  }
+  var hn = 0;
+  body = body.replace(/<h2>/g, function () { return '<h2 id="sec-' + (hn++) + '">'; });
+  return '<div class="read-bar" id="read-bar" aria-hidden="true"><i></i></div><article class="post' + (p.layout ? " lay-" + esc(p.layout) : "") + '"><header class="post-h wrap"><a class="back" href="#/blog">← All articles</a><span class="pcv-tag mono inline">' + esc(p.tag) + '</span><h1 class="post-t">' + esc(p.title) + '</h1><p class="post-ex">' + esc(p.excerpt) + '</p><div class="post-m mono"><span>NexaHub</span><i></i><span>' + esc(fmtDate(p.date)) + "</span><i></i><span>" + readMins(p) + " min read</span></div></header>" +
+    '<div class="wrap"><div class="post-cover">' + postCover(p, "wide") + (p.credit ? '<small class="credit">Photo by ' + esc(p.credit) + ' on Unsplash</small>' : "") + '</div><div class="post-grid">' + toc + '<div class="prose">' + body + "</div></div></div></article>" +
     '<section class="wrap related"><div class="sec-head rv"><div><span class="eyebrow">Keep reading</span><h2 class="h-lg">More <span class="serif">articles</span></h2><p class="sec-sub">More short, practical reads on branding, interfaces and building for the web.</p></div><a class="link-u" href="#/blog">All articles →</a></div><div class="pc-grid two">' + others.map(function (x, k) { return postCard(x, k, false); }).join("") + "</div></section>" + ctaHtml();
 };
 

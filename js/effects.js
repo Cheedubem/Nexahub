@@ -14,7 +14,7 @@ function observe() {
   if (io) io.disconnect();
   io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
   els.forEach(function (e) { io.observe(e); });
 }
 
@@ -44,11 +44,11 @@ if (fine) {
       if (p) {
         peekName.textContent = p.name;
         /* Same rule as cover(): local file first, then the optional cover URL, otherwise hide the image */
-        var tries = [coverLocal(p), coverFallback(p)].filter(Boolean);
+        var tries = showCover(p) ? [coverLocal(p), coverFallback(p)].filter(Boolean) : [];
         peekImg.style.display = "none"; peekImg.referrerPolicy = "no-referrer";
         peekImg.onload = function () { peekImg.style.display = ""; };
         peekImg.onerror = function () { if (tries.length) peekImg.src = tries.shift(); else peekImg.style.display = "none"; };
-        peekImg.removeAttribute("src"); peekImg.src = tries.shift();
+        peekImg.removeAttribute("src"); if (tries.length) peekImg.src = tries.shift();
         peek.classList.add("on");
       }
     }
@@ -70,6 +70,8 @@ main.addEventListener("click", function (e) {
     $$("[data-bc]", main).forEach(function (b) { b.setAttribute("aria-pressed", String(b === bc)); });
     $("#pc-grid").innerHTML = blogGrid(k); observe(); return;
   }
+  var ts = e.target.closest("[data-sec]");
+  if (ts) { e.preventDefault(); var th = document.getElementById("sec-" + ts.getAttribute("data-sec")); if (th) th.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   var ra = e.target.closest("[data-rail]");
   if (ra) { var rail = $("#xp-rail"); if (rail) rail.scrollBy({ left: parseInt(ra.getAttribute("data-rail"), 10) * rail.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" }); return; }
   var c = e.target.closest("[data-cat]"); if (c) { W.cat = c.getAttribute("data-cat"); refreshIndex(); return; }

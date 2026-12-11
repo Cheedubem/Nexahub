@@ -16,6 +16,18 @@ function placeInd(el) {
   ind.style.opacity = "1"; ind.style.width = el.offsetWidth + "px"; ind.style.transform = "translateX(" + el.offsetLeft + "px)";
 }
 function syncInd() { placeInd(curLink()); }
+/* Letter-roll effect: each letter rolls up and its lime twin takes its place (hover on desktop, auto-plays when the mobile menu opens) */
+function rollify(a) {
+  var label = a.textContent.replace(/^\d+/, "").trim(); a.setAttribute("aria-label", label);
+  var out = "", k = 0;
+  Array.prototype.slice.call(a.childNodes).forEach(function (nd) {
+    if (nd.nodeType !== 3) return;
+    var t = nd.textContent.trim(), h = '<span class="roll" aria-hidden="true">';
+    t.split("").forEach(function (ch) { h += '<i style="--k:' + (k++) + '" data-c="' + esc(ch) + '">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</i>"; });
+    var w = document.createElement("span"); w.innerHTML = h + "</span>"; a.replaceChild(w.firstChild, nd);
+  });
+}
+$$("a", menu).concat($$(".sheet-nav a")).forEach(rollify);
 $$("a", menu).forEach(function (a) {
   a.addEventListener("pointerenter", function () { placeInd(a); });
   a.addEventListener("focus", function () { placeInd(a); });
