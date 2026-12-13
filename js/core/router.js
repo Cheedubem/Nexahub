@@ -6,6 +6,9 @@
  * ------------------------------------------------------------------------- */
 "use strict";
 
+/* Stop the browser restoring an old scroll position on reload; the router decides where the page starts */
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+
 /* ---------- Router ---------- */
 /* Search/share metadata per route */
 function metaFor(id, parts) {
@@ -45,7 +48,7 @@ function route() {
   if (id === "blog" && parts[1] && $("#read-bar")) bindProgress();
   $$("[data-nav]").forEach(function (a) { if (a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   syncInd(); closeMenu(); hidePeek();
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   main.focus({ preventScroll: true });
   if (id === "work" && !parts[1]) refreshIndex();
   if (id === "contact") bindContact();

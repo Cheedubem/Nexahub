@@ -110,6 +110,24 @@
       return o + chip(268, 112, 84, "+12.4%", c, 12);
     } },
 
+    /* Afrihire: a remote-jobs board that shows pay and eligibility up front */
+    jobs: { tone: 4, draw: function (x) {
+      var c = x.c, o = '';
+      var rows = [["Product Designer", "$4,200", "Nigeria OK", "5h overlap"], ["Backend Engineer", "$5,600", "Nigeria OK", "4h overlap"], ["Support Lead", "$2,900", "Africa only", "6h overlap"]];
+      rows.forEach(function (r, i) {
+        var y = 124 + i * 104, hot = i === 0;
+        o += '<g transform="translate(40 ' + y + ')">' + x.P(0, 0, 320, 90, 16, hot ? SH : "") +
+          '<rect x="14" y="14" width="30" height="30" rx="9" fill="' + (hot ? c : SURF) + '" stroke="rgba(255,255,255,.18)"/>' +
+          '<text x="56" y="28" font-family="Inter Tight,sans-serif" font-size="13" font-weight="600" fill="' + WHITE + '">' + r[0] + '</text>' +
+          x.bar(56, 36, 70, "rgba(255,255,255,.22)", 5) +
+          '<text x="306" y="29" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="15" font-weight="700" fill="' + c + '">' + r[1] + '</text>' +
+          chip(14, 56, 80, r[2], c, 9) + chip(102, 56, 84, r[3], "rgba(255,255,255,.55)", 9) + '</g>';
+      });
+      o += '<g transform="translate(300 60)"><circle r="30" fill="' + SURF + '" stroke="rgba(255,255,255,.2)"/><ellipse rx="12" ry="30" fill="none" stroke="' + c + '" stroke-opacity=".7"/><path d="M-30 0H30M-26 -14H26M-26 14H26" stroke="' + c + '" stroke-opacity=".5" fill="none"/></g>';
+      o += '<text x="40" y="80" ' + MONO + ' font-size="10" letter-spacing="1.6" fill="' + INK + '">REMOTE · PAID IN USD</text>';
+      return o;
+    } },
+
     /* Rejuven Glow and Wellness: a spa. Lotus on water, stacked stones, treatment menu */
     spa: { tone: 6, draw: function (x) {
       var c = x.c, o = '';

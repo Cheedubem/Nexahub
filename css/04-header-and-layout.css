@@ -20,7 +20,7 @@
 .menu a:focus-visible, .menu a[aria-current="page"]{ color: var(--fg); }
 @media (hover: hover) {.menu a:hover{ color: var(--fg); }}
 @media (hover: none) {.menu a:active{ color: var(--fg); }}
-.ind { position: absolute; z-index: 0; top: 0.3125rem; bottom: 0.3125rem; left: 0; width: 0; border-radius: 62.4375rem; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; }
+.ind { position: absolute; z-index: 0; top: 0.3125rem; bottom: 0.3125rem; left: 0; width: 0; border-radius: 62.4375rem; background: linear-gradient(180deg, rgb(198 255 61 / .16), rgb(198 255 61 / .07)); box-shadow: inset 0 0 0 1px rgb(198 255 61 / .3), 0 0 1.6rem rgb(198 255 61 / .14); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; }
 .top .pill { justify-self: end; }
 .burger { justify-self: end; }
 
@@ -151,3 +151,7 @@
 @keyframes rollPlay { 0% { transform: none; } 40%, 62% { transform: translateY(-100%); } 100% { transform: none; } }
 .sheet.open .sheet-nav a .roll i { animation: rollPlay 1.1s var(--ease) both; animation-delay: calc(var(--i) * 90ms + var(--k) * 32ms + 450ms); }
 @media (prefers-reduced-motion: reduce) { .sheet.open .sheet-nav a .roll i { animation: none; } }
+
+/* Desktop menu: a lime glass pill glides to the hovered link (no underline); the current page keeps a small lime dot */
+.menu a[aria-current="page"]::before { content: ""; position: absolute; left: .5rem; top: 50%; width: .28rem; height: .3rem; margin-top: -.15rem; border-radius: 50%; background: var(--acc); box-shadow: 0 0 .5rem var(--acc); transition: opacity .25s, transform .4s var(--ease); }
+@media (hover: hover) { .menu:hover a[aria-current="page"]:not(:hover)::before { opacity: 0; transform: scale(.4); } }

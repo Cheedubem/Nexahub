@@ -89,7 +89,7 @@ main { outline: none; }
 .tag { display: inline-block; padding: 0.25rem 0.75rem; border: 1px solid var(--line); border-radius: 62.4375rem; font-size: 0.8125rem; color: var(--mut); }
 
 /* Reveal on scroll */
-.rv { opacity: 0; transform: translateY(2.5rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.rv { opacity: 0; transform: translateY(3rem); transition: opacity 1.4s var(--ease), transform 1.5s var(--ease); transition-delay: var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
 
 /* Cover tiles: dark gradient underneath, image on top when it loads */
