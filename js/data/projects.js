@@ -59,7 +59,13 @@ window.CONTENT.projects = [
       "A responsive website with a soft, spacious design, a clear treatment menu and simple contact and booking actions that work well on mobile.",
     outcome:
       "A relaxed, professional home for the spa online, where clients can browse treatments and reach out in a few taps.",
-    links: [{ kind: "live", label: "Visit live site", href: "" }],
+    links: [
+      {
+        kind: "live",
+        label: "Visit live site",
+        href: "https://rejuvenglow.vercel.app/",
+      },
+    ],
   },
   {
     slug: "wakaa",
