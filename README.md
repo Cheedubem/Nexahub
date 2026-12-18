@@ -1,14 +1,6 @@
-<div align="center">
-
 # NexaHub
 
-**NexaHub is a design and development studio. We shape the brand, design the interface and build the website, so one team carries your idea from first sketch to launch.
-
-
-
-![Home page](docs/home.jpg)
-
-</div>
+NexaHub is a design and development studio. We shape the brand, design the interface and build the website, so one team carries your idea from first sketch to launch.
 
 ## Highlights
 
