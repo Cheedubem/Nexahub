@@ -2,8 +2,9 @@
 
 # NexaHub
 
-**A dark, cinematic site for a design and development agency.**
-Plain HTML, CSS and JavaScript. No framework, no build step.
+**NexaHub is a design and development studio. We shape the brand, design the interface and build the website, so one team carries your idea from first sketch to launch.
+
+
 
 ![Home page](docs/home.jpg)
 
