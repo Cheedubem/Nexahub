@@ -1,0 +1,70 @@
+/* ---------------------------------------------------------------------------
+ * 14-home-refresh.css
+ * Latest home-page changes: normal-site desktop sizing, hero order (lead under headline, facts and
+ * buttons under the line) and the "design + engineering" overlap section.
+ * ------------------------------------------------------------------------- */
+
+/* Desktop sizing: a normal 16px base up to 1600px wide, then a gentle scale on very large screens.
+   Content is centred with a 1400px maximum width. */
+:root { --max: 1400px; }
+html { font-size: clamp(16px, calc(16px + (100vw - 1600px) * .00625), 22px); }
+
+/* Hero: headline, then the lead paragraph directly under it; facts and buttons sit below the line */
+.hero-lead { margin: 1.6rem 0 0; max-width: 40ch; }
+.hero-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: clamp(1.75rem, 4vw, 3.25rem); padding-top: 1.75rem; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .hero-foot { flex-direction: column; align-items: flex-start; } }
+
+/* Design + engineering: two tabs switch a mockup between the designed screen and its code */
+.dtab { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; margin-top: clamp(3rem, 7vw, 5.5rem); }
+.dt-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: .3rem; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-2); }
+.dt-b { position: relative; z-index: 1; min-width: 8.5rem; padding: .7rem 1.3rem; border-radius: 99px; font: inherit; font-size: .95rem; color: var(--mut); background: none; border: 0; cursor: pointer; transition: color .3s; }
+.dt-b.on { color: #0a0d02; }
+.dt-pill { position: absolute; z-index: 0; top: .3rem; bottom: .3rem; left: .3rem; width: calc(50% - .3rem); border-radius: 99px; background: var(--acc); transition: transform .5s var(--ease), width .5s var(--ease); }
+.dtab[data-on="eng"] .dt-pill { transform: translateX(100%); }
+.dt-copy { margin-top: 2rem; display: grid; gap: .8rem; }
+.dt-copy[hidden] { display: none; }
+.dt-copy h3 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.dt-copy p { margin: 0; color: var(--mut); font-size: 1.1rem; }
+.dt-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.dt-chips span { padding: .45rem .9rem; border-radius: 99px; border: 1px solid var(--line); font-size: .85rem; }
+.dtab .dt-copy:not([hidden]) { animation: dtIn .6s var(--ease); }
+@keyframes dtIn { from { opacity: 0; transform: translateY(.6rem); } }
+
+.dt-stage { position: relative; padding: clamp(1rem, 3vw, 2rem); border-radius: 1.6rem; background: radial-gradient(90% 90% at 80% 0%, rgb(198 255 61 / .12), transparent 60%), var(--bg-2); border: 1px solid var(--line); }
+.dt-win { border-radius: 1rem; overflow: hidden; border: 1px solid rgb(255 255 255 / .14); background: #0d0e11; box-shadow: 0 2rem 4rem rgb(0 0 0 / .4); }
+.dt-bar { display: flex; align-items: center; gap: .4rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+.dt-bar i { width: .55rem; height: .55rem; border-radius: 50%; background: rgb(255 255 255 / .2); }
+.dt-bar .mono { margin-left: .8rem; font-size: .7rem; color: var(--mut); }
+.dt-body { position: relative; min-height: 18rem; padding: 1.2rem; animation: dtIn .6s var(--ease); }
+.dt-body[hidden] { display: none; }
+.dt-nav { display: flex; gap: .7rem; align-items: center; }
+.dt-nav b { width: 3rem; height: .55rem; border-radius: 9px; background: var(--acc); margin-right: auto; }
+.dt-nav s { width: 2rem; height: .4rem; border-radius: 9px; background: rgb(255 255 255 / .2); }
+.dt-hero { margin-top: 2.2rem; display: grid; gap: 1.1rem; justify-items: start; }
+.dt-h u { display: block; height: 1.1rem; width: 15rem; max-width: 80%; border-radius: 9px; background: #f2f0ea; margin-bottom: .55rem; }
+.dt-h u.s { width: 10rem; background: rgb(255 255 255 / .35); }
+.dt-btn { font-style: normal; padding: .6rem 1.2rem; border-radius: 99px; background: var(--acc); color: #0a0d02; font-size: .85rem; font-weight: 600; }
+.dt-tokens { position: absolute; left: 1.2rem; bottom: 1.2rem; display: flex; align-items: center; gap: .5rem; }
+.dt-tokens .dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; } .dot.a { background: #c6ff3d; } .dot.b { background: #f2f0ea; } .dot.c { background: #9b8cff; }
+.dt-tokens .aa { font-family: var(--serif); font-style: italic; font-size: 1.6rem; margin-left: .4rem; }
+.dt-guide { position: absolute; border: 1px dashed rgb(198 255 61 / .6); pointer-events: none; }
+.dt-guide.g1 { left: 1.2rem; top: 5rem; width: 16.2rem; max-width: 84%; height: 4.2rem; }
+.dt-guide.g2 { left: .95rem; top: 9.1rem; width: 8rem; height: 2.7rem; border-radius: 99px; }
+.dt-tag { position: absolute; font-size: .65rem; padding: .15rem .45rem; border-radius: 4px; background: var(--acc); color: #0a0d02; }
+.dt-tag.t1 { right: 1.2rem; top: 5.5rem; } .dt-tag.t2 { right: 1.2rem; bottom: 1.4rem; }
+.dt-code pre { margin: 0; font: .85rem/1.75 "JetBrains Mono", monospace; color: rgb(255 255 255 / .8); white-space: pre-wrap; }
+.dt-code i { font-style: normal; } .dt-code .k { color: #ff6fa8; } .dt-code .f { color: #c6ff3d; } .dt-code .t { color: #9b8cff; } .dt-code .a { color: #ffc34d; } .dt-code .s { color: #3dd8e6; }
+.dt-metrics { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.dt-metrics div { padding: .7rem .8rem; border-radius: .8rem; border: 1px solid var(--line); background: rgb(255 255 255 / .03); display: grid; gap: .15rem; }
+.dt-metrics b { font-size: 1.4rem; letter-spacing: -.04em; color: var(--acc); }
+.dt-metrics span { font-size: .6rem; letter-spacing: .14em; color: var(--mut); }
+@media (max-width: 860px) { .dtab { grid-template-columns: 1fr; } .dt-body { min-height: 16rem; } }
+@media (prefers-reduced-motion: reduce) { .dt-copy, .dt-body { animation: none; } }
+
+/* Project page cover: show the whole illustration instead of cropping it */
+.case-hero .cv { aspect-ratio: 16 / 10; width: 100%; }
+.case-hero .cv .cv-th .th { padding: 1.5rem 0; box-sizing: border-box; }
+@media (max-width: 720px) { .case-hero .cv { aspect-ratio: 4 / 5; } .case-hero .cv .cv-th .th { padding: 0; } }
+
+/* Hero headline: capped so it stays on three lines on very wide screens */
+.hero:not(.sub) .h-xl { font-size: clamp(2.6rem, 6vw, 5.2rem); }

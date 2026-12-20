@@ -345,7 +345,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "prestingehub",
+    slug: "prestingehub", art: "agent",
     status: "real",
     featured: false,
     name: "PrestingeHub",
@@ -371,7 +371,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "living-homes",
+    slug: "living-homes", art: "living",
     status: "real",
     featured: false,
     name: "Living Homes",
@@ -397,7 +397,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "real-estate-community",
+    slug: "real-estate-community", art: "estate",
     status: "real",
     featured: false,
     name: "Real Estate Community",
@@ -423,7 +423,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "nexahub-social",
+    slug: "nexahub-social", art: "feed",
     status: "real",
     featured: false,
     name: "NexaHub Social",
@@ -449,7 +449,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "gadget-store",
+    slug: "gadget-store", art: "gadget",
     status: "real",
     featured: false,
     name: "Gadget Store",
@@ -475,7 +475,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "outech-secure",
+    slug: "outech-secure", art: "secure",
     status: "real",
     featured: false,
     name: "Outech Secure",
@@ -501,7 +501,7 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "swift-exchange",
+    slug: "swift-exchange", art: "swap",
     status: "real",
     featured: false,
     name: "Swift Exchange",

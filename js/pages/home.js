@@ -19,9 +19,10 @@ views.home = function () {
   var feat = C.projects.filter(function (p) { return p.featured; });
   var cats = Object.keys(C.categories).filter(function (k) { return C.projects.some(function (p) { return p.category === k; }); }).length;
   return '<section class="hero" id="hero"><div class="hero-inner">' +
-    '<div class="hero-main"><span class="eyebrow status">' + esc(C.site.availability.note || "") + "</span><h1 class=\"h-xl\">" + h1 + "</h1></div>" +
+    '<div class="hero-main"><span class="eyebrow status">' + esc(C.site.availability.note || "") + "</span><h1 class=\"h-xl\">" + h1 + "</h1>" +
+    '<p class="lead hero-lead">' + esc(C.site.tagline) + "</p></div>" +
     '<div class="hero-art" aria-hidden="false">' + ART.hero() + "</div>" +
-    '<div class="hero-foot"><p class="lead">' + esc(C.site.tagline) + "</p>" +
+    '<div class="hero-foot">' +
     '<dl class="facts"><div><dt>' + C.projects.length + '</dt><dd>Projects</dd></div><div><dt>' + cats + '</dt><dd>Disciplines</dd></div></dl>' +
     '<div class="hero-actions"><a class="btn solid" href="#/work">View work ↗</a><a class="btn" href="#/contact">Start a project</a></div></div></div></section>' +
 

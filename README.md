@@ -45,6 +45,8 @@ css/                  Styles, loaded in numeric order (later files refine earlie
   10-pricing.css            pricing page (packs, estimate card)
   11-work.css               Work page cards, filters and the "Keep exploring" rail
   12-article-layouts.css    extra blog article blocks and layouts
+  13-preloader.css          loading screen
+  14-home-refresh.css       desktop sizing, hero order, design+engineering section, project cover fit
 js/
   data/               ALL CONTENT (edit these)
     content.js          site details, socials, services, process, toolkit, about

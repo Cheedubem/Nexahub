@@ -128,6 +128,104 @@
       return o;
     } },
 
+
+    /* ---- Social-media projects: each shows its own style of post ---- */
+
+    /* Real Estate Community: a listing post with a house, a map pin and a neighbours strip */
+    estate: { tone: 6, draw: function (x) {
+      var c = x.c, o = '';
+      o += '<g transform="translate(78 112) rotate(5 120 140)" opacity=".5">' + x.P(0, 0, 250, 270, 18) + '</g>';
+      o += '<g transform="translate(58 96) rotate(-4 130 140)">' + x.P(0, 0, 260, 290, 18, SH) +
+        '<circle cx="24" cy="26" r="10" fill="' + c + '"/>' + x.bar(42, 18, 80, WHITE, 6) + x.bar(42, 30, 52, "rgba(255,255,255,.25)", 5) +
+        '<rect x="14" y="52" width="232" height="168" rx="12" fill="#0e1613" stroke="rgba(255,255,255,.1)"/>' +
+        '<path d="M30 200H230" stroke="' + c + '" stroke-opacity=".5"/>' +
+        '<path d="M70 200V132L130 86L190 132V200Z" fill="url(#' + x.id + 'a)"/><path d="M58 138L130 78L202 138" fill="none" stroke="' + WHITE + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<rect x="112" y="156" width="36" height="44" rx="4" fill="#0b0c0d"/><rect x="82" y="146" width="20" height="20" rx="3" fill="#0b0c0d" opacity=".6"/><rect x="158" y="146" width="20" height="20" rx="3" fill="#0b0c0d" opacity=".6"/>' +
+        '<rect x="196" y="172" width="38" height="28" rx="4" fill="#0e1613" stroke="rgba(255,255,255,.18)"/><rect x="40" y="170" width="26" height="30" rx="4" fill="#0e1613" stroke="rgba(255,255,255,.18)"/>' +
+        '<text x="14" y="248" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="22" fill="' + WHITE + '">Find your people.</text>' + x.bar(14, 262, 120, "rgba(255,255,255,.25)", 5) + '</g>';
+      o += '<g transform="translate(286 96)"><path d="M0 0C-22 0 -34 16 -34 34C-34 58 0 88 0 88S34 58 34 34C34 16 22 0 0 0Z" fill="' + c + '"/><circle cy="32" r="12" fill="#0b0c0d"/></g>';
+      o += chip(34, 430, 110, "Community", c, 10) + chip(156, 430, 84, "For sale", "rgba(255,255,255,.45)", 10);
+      return o;
+    } },
+
+    /* PrestingeHub: an agent profile / "sold" announcement */
+    agent: { tone: 1, draw: function (x) {
+      var c = x.c, o = '<g transform="translate(66 78)">' + x.P(0, 0, 268, 340, 20, SH);
+      o += '<circle cx="134" cy="84" r="46" fill="url(#' + x.id + 'a)"/><circle cx="134" cy="72" r="16" fill="#0b0c0d"/><path d="M100 118C104 96 164 96 168 118" fill="#0b0c0d"/>';
+      o += '<circle cx="134" cy="84" r="54" fill="none" stroke="' + c + '" stroke-opacity=".5" stroke-dasharray="3 6"/>';
+      o += '<text x="134" y="168" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="24" fill="' + WHITE + '">Agent of the month</text>' + x.bar(84, 182, 100, "rgba(255,255,255,.22)", 5);
+      [["24", "Sold"], ["8", "Listed"], ["4.9", "Rating"]].forEach(function (s, i) {
+        o += '<g transform="translate(' + (20 + i * 82) + ' 214)"><rect width="74" height="64" rx="12" fill="#0e0f13" stroke="rgba(255,255,255,.12)"/><text x="37" y="31" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="20" font-weight="700" fill="' + (i === 0 ? c : WHITE) + '">' + s[0] + '</text><text x="37" y="50" text-anchor="middle" ' + MONO + ' font-size="8" letter-spacing="1.2" fill="' + INK + '">' + s[1].toUpperCase() + '</text></g>';
+      });
+      o += '<rect x="20" y="294" width="228" height="26" rx="13" fill="' + c + '"/><text x="134" y="311" text-anchor="middle" ' + MONO + ' font-size="9.5" letter-spacing="1.6" fill="#0b0c0d">BOOK A VIEWING</text></g>';
+      o += '<g transform="translate(262 108) rotate(14)"><rect width="104" height="40" rx="6" fill="none" stroke="' + c + '" stroke-width="3"/><text x="52" y="28" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="22" letter-spacing="3" fill="' + c + '">SOLD</text></g>';
+      o += '<g transform="translate(40 396)" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M22 12H52M42 12V22M50 12V18"/></g>';
+      return o;
+    } },
+
+    /* Living Homes: an interior-styling post with sofa, lamp and plant */
+    living: { tone: 4, draw: function (x) {
+      var c = x.c, o = '<g transform="translate(52 100)">' + x.P(0, 0, 296, 300, 20, SH);
+      o += '<rect x="14" y="14" width="268" height="208" rx="14" fill="#16130c"/><rect x="14" y="170" width="268" height="52" rx="0" fill="#1c170d"/>';
+      o += '<rect x="40" y="36" width="64" height="48" rx="3" fill="none" stroke="' + c + '" stroke-opacity=".7" stroke-width="2"/><path d="M48 76L64 58L76 70L88 54L98 76Z" fill="' + c + '" fill-opacity=".5"/>';
+      o += '<g transform="translate(60 118)"><rect x="0" y="22" width="130" height="50" rx="14" fill="url(#' + x.id + 'a)"/><rect x="-10" y="34" width="26" height="50" rx="12" fill="' + c + '" fill-opacity=".8"/><rect x="114" y="34" width="26" height="50" rx="12" fill="' + c + '" fill-opacity=".8"/><rect x="14" y="0" width="102" height="34" rx="12" fill="' + c + '" fill-opacity=".65"/><path d="M8 84V96M122 84V96" stroke="' + WHITE + '" stroke-width="4" stroke-linecap="round"/></g>';
+      o += '<g transform="translate(226 70)"><path d="M0 0V100" stroke="' + WHITE + '" stroke-width="3"/><path d="M-22 6L-8 -20H8L22 6Z" fill="' + c + '"/><ellipse cx="0" cy="104" rx="18" ry="5" fill="' + WHITE + '" fill-opacity=".5"/><path d="M0 -4V4" stroke="#0b0c0d"/></g>';
+      o += '<g transform="translate(36 160)"><path d="M0 62L4 36H28L32 62Z" fill="' + WHITE + '" fill-opacity=".8"/><path d="M16 36C4 20 6 4 16 -8C26 4 28 20 16 36Z" fill="#7bd68f"/><path d="M16 34C30 24 36 12 34 2C24 8 18 20 16 34Z" fill="#5cba72"/></g>';
+      o += '<text x="16" y="254" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="23" fill="' + WHITE + '">Home, but better.</text>' + x.bar(16, 268, 110, "rgba(255,255,255,.22)", 5);
+      [0, 1, 2].forEach(function (i) { o += '<circle cx="' + (236 + i * 14) + '" cy="272" r="' + (i ? 3 : 4) + '" fill="' + (i ? "rgba(255,255,255,.3)" : c) + '"/>'; });
+      return o + '</g>' + chip(212, 62, 128, "Now selling", c, 10);
+    } },
+
+    /* NexaHub Social: a profile with a 3 x 3 feed grid */
+    feed: { tone: 0, draw: function (x) {
+      var c = x.c, o = '<g transform="translate(52 90)">' + x.P(0, 0, 296, 332, 22, SH);
+      o += '<circle cx="42" cy="42" r="24" fill="' + c + '"/><text x="42" y="52" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="30" fill="#0b0c0d">N</text><circle cx="42" cy="42" r="29" fill="none" stroke="' + c + '" stroke-opacity=".5"/>';
+      [["20", "posts"], ["4.2k", "followers"], ["180", "following"]].forEach(function (s, i) { o += '<g transform="translate(' + (96 + i * 64) + ' 30)"><text x="0" y="12" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15" fill="' + WHITE + '">' + s[0] + '</text><text x="0" y="28" ' + MONO + ' font-size="7.5" fill="' + INK + '">' + s[1].toUpperCase() + '</text></g>'; });
+      o += '<rect x="16" y="78" width="264" height="22" rx="11" fill="' + c + '"/><text x="148" y="93" text-anchor="middle" ' + MONO + ' font-size="9" letter-spacing="1.6" fill="#0b0c0d">FOLLOW</text>';
+      var tiles = [["#1d2a10", 0], ["#1a1d2e", 1], ["#2a1a14", 2], ["#10252a", 3], [c, 4], ["#2a1a2a", 5], ["#162a1c", 6], ["#2a2510", 7], ["#161a22", 8]];
+      tiles.forEach(function (t, i) {
+        var tx = 16 + (i % 3) * 90, ty = 116 + Math.floor(i / 3) * 70, hot = i === 4;
+        o += '<rect x="' + tx + '" y="' + ty + '" width="84" height="64" rx="8" fill="' + t[0] + '" stroke="rgba(255,255,255,.1)"/>';
+        var s = i % 3;
+        o += s === 0 ? '<circle cx="' + (tx + 42) + '" cy="' + (ty + 32) + '" r="14" fill="none" stroke="' + (hot ? "#0b0c0d" : c) + '" stroke-opacity=".8" stroke-width="3"/>' : s === 1 ? '<rect x="' + (tx + 22) + '" y="' + (ty + 18) + '" width="40" height="28" rx="5" fill="none" stroke="' + (hot ? "#0b0c0d" : WHITE) + '" stroke-opacity=".6" stroke-width="2.5"/>' : x.bar(tx + 14, ty + 24, 56, hot ? "#0b0c0d" : "rgba(255,255,255,.4)", 6) + x.bar(tx + 14, ty + 38, 34, hot ? "#0b0c0d" : "rgba(255,255,255,.2)", 5);
+      });
+      return o + '</g>';
+    } },
+
+    /* Gadget Store: a product ad with a phone, earbuds and a sale burst */
+    gadget: { tone: 3, draw: function (x) {
+      var c = x.c, o = '<g transform="translate(56 92)">' + x.P(0, 0, 288, 330, 20, SH) + '<circle cx="144" cy="150" r="96" fill="' + c + '" fill-opacity=".14"/><circle cx="144" cy="150" r="70" fill="none" stroke="' + c + '" stroke-opacity=".35" stroke-dasharray="2 6"/>';
+      o += '<g transform="translate(112 62) rotate(-8 32 80)"><rect width="76" height="150" rx="14" fill="#0b0c0d" stroke="' + WHITE + '" stroke-opacity=".7" stroke-width="2.5"/><rect x="6" y="8" width="64" height="134" rx="9" fill="url(#' + x.id + 'a)"/><rect x="28" y="12" width="20" height="5" rx="2.5" fill="#0b0c0d"/><circle cx="52" cy="40" r="9" fill="#0b0c0d" opacity=".55"/><circle cx="52" cy="40" r="4" fill="' + WHITE + '" opacity=".5"/></g>';
+      o += '<g transform="translate(34 176)"><rect x="0" y="0" width="34" height="44" rx="17" fill="' + WHITE + '"/><circle cx="17" cy="18" r="6" fill="#0b0c0d" opacity=".25"/><rect x="14" y="38" width="8" height="24" rx="4" fill="' + WHITE + '"/><rect x="48" y="0" width="34" height="44" rx="17" fill="' + WHITE + '" opacity=".75"/><rect x="62" y="38" width="8" height="24" rx="4" fill="' + WHITE + '" opacity=".75"/></g>';
+      o += '<g transform="translate(206 186) rotate(10)"><circle r="40" fill="' + c + '"/><path d="M0 -40L9 -30L22 -34L24 -20L37 -13L30 -1L37 11L24 18L22 32L9 28L0 38L-9 28L-22 32L-24 18L-37 11L-30 -1L-37 -13L-24 -20L-22 -34L-9 -30Z" fill="' + c + '" stroke="#0b0c0d" stroke-opacity=".25"/><text y="-3" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="19" fill="#0b0c0d">-30%</text><text y="13" text-anchor="middle" ' + MONO + ' font-size="7.5" letter-spacing="1.4" fill="#0b0c0d">THIS WEEK</text></g>';
+      o += '<text x="20" y="276" font-family="Inter Tight,sans-serif" font-weight="700" font-size="21" fill="' + WHITE + '">New arrivals</text>' + x.bar(20, 290, 100, "rgba(255,255,255,.22)", 5) + '<rect x="196" y="272" width="72" height="30" rx="15" fill="' + c + '"/><text x="232" y="291" text-anchor="middle" ' + MONO + ' font-size="9" letter-spacing="1.4" fill="#0b0c0d">SHOP NOW</text>';
+      return o + '</g>';
+    } },
+
+    /* Outech Secure: car tracking, a route, a pin and a shield */
+    secure: { tone: 2, draw: function (x) {
+      var c = x.c, o = '<g transform="translate(52 96)">' + x.P(0, 0, 296, 320, 20, SH) + '<rect x="14" y="14" width="268" height="170" rx="12" fill="#0b1417"/>';
+      for (var i = 1; i < 6; i++) o += '<path d="M' + (14 + i * 45) + ' 14V184" stroke="rgba(255,255,255,.06)"/>';
+      for (var j = 1; j < 4; j++) o += '<path d="M14 ' + (14 + j * 42) + 'H282" stroke="rgba(255,255,255,.06)"/>';
+      o += '<path d="M34 160C80 160 70 84 128 92S190 60 220 42" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="34" cy="160" r="6" fill="none" stroke="' + WHITE + '" stroke-width="2.5"/>';
+      o += '<g transform="translate(220 38)"><circle r="24" fill="' + c + '" fill-opacity=".18"><animate attributeName="r" values="14;28;14" dur="2.6s" repeatCount="indefinite"/></circle><path d="M0 -14C-10 -14 -16 -7 -16 2C-16 14 0 28 0 28S16 14 16 2C16 -7 10 -14 0 -14Z" fill="' + c + '"/><circle cy="1" r="6" fill="#0b0c0d"/></g>';
+      o += '<g transform="translate(20 204)"><path d="M16 0L34 6V22C34 34 26 42 16 46C6 42 -2 34 -2 22V6Z" transform="translate(0 0)" fill="url(#' + x.id + 'a)"/><path d="M8 22L14 28L25 15" fill="none" stroke="#0b0c0d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      o += '<text x="70" y="224" font-family="Inter Tight,sans-serif" font-weight="700" font-size="19" fill="' + WHITE + '">Know where it is.</text>' + x.bar(70, 238, 120, "rgba(255,255,255,.22)", 5);
+      o += '<rect x="20" y="268" width="256" height="32" rx="16" fill="none" stroke="' + c + '"/><text x="148" y="289" text-anchor="middle" ' + MONO + ' font-size="9.5" letter-spacing="1.8" fill="' + c + '">TRACK YOUR CAR 24/7</text>';
+      return o + '</g>' + chip(44, 52, 120, "Live tracking", c, 10);
+    } },
+
+    /* Swift Exchange: a rate card with two currencies and swap arrows */
+    swap: { tone: 5, draw: function (x) {
+      var c = x.c, o = '<g transform="translate(54 108)">' + x.P(0, 0, 292, 300, 22, SH);
+      o += '<text x="20" y="34" ' + MONO + ' font-size="9.5" letter-spacing="2" fill="' + INK + '">TODAY\'S RATE</text><circle cx="262" cy="30" r="5" fill="' + c + '"/>';
+      o += '<g transform="translate(20 52)"><rect width="252" height="74" rx="14" fill="#0e0f13" stroke="rgba(255,255,255,.12)"/><circle cx="38" cy="37" r="20" fill="' + WHITE + '"/><text x="38" y="44" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="19" fill="#0b0c0d">$</text><text x="72" y="32" ' + MONO + ' font-size="9" fill="' + INK + '">USD</text><text x="72" y="54" font-family="Inter Tight,sans-serif" font-weight="700" font-size="21" fill="' + WHITE + '">1,000</text></g>';
+      o += '<g transform="translate(240 129)"><circle r="17" fill="' + c + '"/><path d="M-6 -6H7M3 -10L8 -6L3 -2M6 6H-7M-3 2L-8 6L-3 10" fill="none" stroke="#0b0c0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      o += '<g transform="translate(20 132)"><rect width="252" height="74" rx="14" fill="url(#' + x.id + 'a)"/><circle cx="38" cy="37" r="20" fill="#0b0c0d" fill-opacity=".85"/><text x="38" y="44" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="19" fill="' + WHITE + '">₦</text><text x="72" y="32" ' + MONO + ' font-size="9" fill="#0b0c0d" fill-opacity=".7">NGN</text><text x="72" y="54" font-family="Inter Tight,sans-serif" font-weight="800" font-size="21" fill="#0b0c0d">Best rate</text></g>';
+      o += '<path d="M20 252L56 232L88 244L124 214L160 226L200 190L240 200L272 176" fill="none" stroke="' + c + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 252L56 232L88 244L124 214L160 226L200 190L240 200L272 176V282H20Z" fill="' + c + '" fill-opacity=".08"/>';
+      return o + '</g>' + chip(246, 78, 110, "Fast · Fair", c, 10);
+    } },
+
     /* Rejuven Glow and Wellness: a spa. Lotus on water, stacked stones, treatment menu */
     spa: { tone: 6, draw: function (x) {
       var c = x.c, o = '';

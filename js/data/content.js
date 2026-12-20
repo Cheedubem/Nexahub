@@ -12,12 +12,12 @@ window.CONTENT = {
     headline: "Brands and products worth remembering.",
     tagline: "NexaHub is a design and development studio. We shape the brand, design the interface and build the website, so one team carries your idea from first sketch to launch.",
     location: "Nigeria",
-    email: "chidubemadimonye@gmail.com",
+    email: "nexahubhq@gmail.com",
     // state: "reachable" | "open" | "limited" | "closed"
     availability: { state: "open", note: "Available for freelance." },
     // Contact form: FormSubmit forwards submissions to the email in the URL (one-time activation email on first use).
     // If sending fails, the form offers a pre-filled email instead and never fakes success.
-    formEndpoint: "https://formsubmit.co/ajax/chidubemadimonye@gmail.com"
+    formEndpoint: "https://formsubmit.co/ajax/nexahubhq@gmail.com"
   },
 
   socials: [

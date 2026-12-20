@@ -72,6 +72,13 @@ main.addEventListener("click", function (e) {
   }
   var ts = e.target.closest("[data-sec]");
   if (ts) { e.preventDefault(); var th = document.getElementById("sec-" + ts.getAttribute("data-sec")); if (th) th.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  var dt = e.target.closest("[data-dtab]");
+  if (dt) {
+    var root = dt.closest("[data-dtab-root]"), which = dt.getAttribute("data-dtab");
+    $$("[data-dtab]", root).forEach(function (b) { var on = b === dt; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    $$("[data-dtab-copy],[data-dtab-pane]", root).forEach(function (p) { p.hidden = (p.getAttribute("data-dtab-copy") || p.getAttribute("data-dtab-pane")) !== which; });
+    root.setAttribute("data-on", which); return;
+  }
   var ra = e.target.closest("[data-rail]");
   if (ra) { var rail = $("#xp-rail"); if (rail) rail.scrollBy({ left: parseInt(ra.getAttribute("data-rail"), 10) * rail.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" }); return; }
   var c = e.target.closest("[data-cat]"); if (c) { W.cat = c.getAttribute("data-cat"); refreshIndex(); return; }

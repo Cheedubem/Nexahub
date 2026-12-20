@@ -67,7 +67,7 @@ views.project = function (slug) {
     '<dl class="case-meta"><div><dt>Category</dt><dd>' + esc(C.categories[p.category]) + "</dd></div>" +
     (p.date ? "<div><dt>Date</dt><dd>" + esc(p.date) + "</dd></div>" : "") +
     (p.technologies.length ? "<div><dt>Technologies</dt><dd>" + p.technologies.map(esc).join(", ") + "</dd></div>" : "") + "</dl></div>" +
-    '<div class="case-hero rv">' + cover(p) + "</div>" + galleryHtml(p) +
+    '<div class="case-hero rv">' + cover(p).replace('viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"', 'viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet"') + "</div>" + galleryHtml(p) +
     '<div class="case-body"><div class="rv">' + (links ? '<div style="display:flex;gap:10px;flex-wrap:wrap">' + links + "</div>" : "") + "</div><div class=\"rv\">" +
     secs.map(function (s) { return '<section class="cs"><h3 class="mono">' + esc(s[0]) + '</h3><p>' + esc(s[1]) + "</p></section>"; }).join("") +
     (secs.length < 2 ? '<p class="case-note">A full write-up (problem, process, outcome) has not been added for this project yet.</p>' : "") + "</div></div>" +
