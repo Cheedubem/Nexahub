@@ -143,8 +143,8 @@ window.CONTENT.projects = [
   {
     slug: "apologia",
     art: "scripture",
-    status: "wip",
-    inProgress: true,
+    status: "real",
+    inProgress: false,
     featured: true,
     name: "Apologia",
     category: "web-development",
@@ -152,7 +152,7 @@ window.CONTENT.projects = [
     summary:
       "A Catholic apologetics website that teaches people how to explain and defend the Catholic faith.",
     cover: "",
-    technologies: [],
+    technologies: ["HTML, CSS, JavaScript, Vercel"],
     overview:
       "Apologia is a Catholic apologetics site that helps people understand and defend the Catholic position, with clear, well-organised teaching they can learn from and share.",
     problem:
@@ -161,7 +161,13 @@ window.CONTENT.projects = [
       "Built as a content-focused website with readable long-form pages, simple navigation by topic and a calm design that keeps attention on the teaching.",
     outcome:
       "Currently in progress. Launch details, screens and results will be added here soon.",
-    links: [{ kind: "live", label: "View project", href: "" }],
+    links: [
+      {
+        kind: "live",
+        label: "View project",
+        href: "https://apologiadev.vercel.app/",
+      },
+    ],
   },
   {
     slug: "sabitax",
@@ -345,7 +351,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "prestingehub", art: "agent",
+    slug: "prestingehub",
+    art: "agent",
     status: "real",
     featured: false,
     name: "PrestingeHub",
@@ -371,7 +378,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "living-homes", art: "living",
+    slug: "living-homes",
+    art: "living",
     status: "real",
     featured: false,
     name: "Living Homes",
@@ -397,7 +405,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "real-estate-community", art: "estate",
+    slug: "real-estate-community",
+    art: "estate",
     status: "real",
     featured: false,
     name: "Real Estate Community",
@@ -423,7 +432,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "nexahub-social", art: "feed",
+    slug: "nexahub-social",
+    art: "feed",
     status: "real",
     featured: false,
     name: "NexaHub Social",
@@ -449,7 +459,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "gadget-store", art: "gadget",
+    slug: "gadget-store",
+    art: "gadget",
     status: "real",
     featured: false,
     name: "Gadget Store",
@@ -475,7 +486,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "outech-secure", art: "secure",
+    slug: "outech-secure",
+    art: "secure",
     status: "real",
     featured: false,
     name: "Outech Secure",
@@ -501,7 +513,8 @@ window.CONTENT.projects = [
     ],
   },
   {
-    slug: "swift-exchange", art: "swap",
+    slug: "swift-exchange",
+    art: "swap",
     status: "real",
     featured: false,
     name: "Swift Exchange",
